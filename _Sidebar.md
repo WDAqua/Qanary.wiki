@@ -2,4 +2,4 @@ Qanary
 - What is Qanary?
 - Annotations available in Qanary
 - How do I integrate a new component in Qanary?
-- Resources presented at ISWC
+- [Resources presented at ISWC](https://github.com/WDAqua/Qanary/wiki/Resources-presented-at-ISWC)

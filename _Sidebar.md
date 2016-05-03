@@ -4,4 +4,4 @@ Qanary
 - How do I integrate a new component in Qanary?
 - [Resources presented at ISWC](https://github.com/WDAqua/Qanary/wiki/Resources-presented-at-ISWC)
      - [Qanary Components (R1)](https://github.com/WDAqua/Qanary/wiki/Qanary-Components-(R1))
-     - [Entity Linking Benchmark for QA (R2)](https://github.com/WDAqua/Qanary/wiki/Qanary-Components-(R1))
+     - [Entity Linking Benchmark for QA (R2)](https://github.com/WDAqua/Qanary/wiki/Entity-Linking-Benchmark-for-QA-(R2))

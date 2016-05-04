@@ -6,6 +6,8 @@
 </p> 
 
 
+Qanary is a methodology that allows to construct and share resources to build QA systems. 
+
 
 
 ### What is this repository for? ###

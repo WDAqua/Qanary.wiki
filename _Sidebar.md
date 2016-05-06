@@ -8,3 +8,4 @@ Qanary
      - [Qanary Components (R1)](https://github.com/WDAqua/Qanary/wiki/Qanary-Components-(R1))
      - [Entity Linking Benchmark for QA (R2)](https://github.com/WDAqua/Qanary/wiki/Entity-Linking-Benchmark-for-QA-(R2))
 - Publication
+- [Who do I talk to?](https://github.com/WDAqua/Qanary/wiki/Who-do-I-talk-to%3F)

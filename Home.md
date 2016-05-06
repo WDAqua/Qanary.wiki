@@ -4,6 +4,3 @@
 
 <br/><big><strong>Welcome to the Qanary wiki :)</strong></big><br/><br/>
 </p> 
-
-
-Qanary is a methodology that allows to construct and share resources to build QA systems. 

@@ -1,0 +1,26 @@
+If you plan to integrate a new component using the Qanary methodology we have created a template you can reuse. You can find it here: [https://github.com/WDAqua/Qanary/tree/master/qanary_component-example].
+
+This code out of the box will give you a web-service, with a REST-FUL interface aligned to the Qanary methodology, that automatically registers at the pipeline component so that everyone can see an use it. 
+
+The general configuration file for a component can be found at [configuration file](https://github.com/WDAqua/Qanary/blob/master/qanary_component-example/src/main/resources/config/application.properties). Important variables are:
+
+- server.port, defining at what port the web-service starts
+- spring.application.name, defining the name of your component that will be seen in the pipeline component
+- spring.boot.admin.url, defines where the the web-service tries to register
+
+So you have to change the variables accordingly. The actual functionality of your component has to be placed in [https://github.com/WDAqua/Qanary/blob/master/qanary_component-example/src/main/java/eu/wdaqua/qanary/examplecomponent/ExampleQanaryComponent.java]. You can look at any other component that was already implemented. For example the [AGDISTIS component](https://github.com/WDAqua/Qanary/blob/master/qanary_component-AGDISTIS-NED/src/main/java/eu/wdaqua/qanary/agdistis/Agdistis.java). 
+
+We follow a 4 step subdivision.
+
+1- Retrieve the information of the endpoint and the named graph. This is simple as:
+`String endpoint=QanaryMessage.getEndpoint().toASCIIString();`
+`String namedGraph=QanaryMessage.getInGraph().toASCIIString();`
+2- Retrieve the information from the named graph that are needed for your computations. To retrieve the URI where the question is exposed you can do:
+`String sparql = "PREFIX qa:<http://www.wdaqua.eu/qa#> "
+		+"SELECT ?questionuri "
+		+"FROM <"+namedGraph+"> "
+		+"WHERE {?questionuri a qa:Question}";
+ResultSet result=selectTripleStore(sparql,endpoint);
+String uriQuestion=result.next().getResource("questionuri").toString();`
+ 
+

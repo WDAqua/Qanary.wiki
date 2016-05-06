@@ -7,9 +7,3 @@
 
 
 Qanary is a methodology that allows to construct and share resources to build QA systems. 
-
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact

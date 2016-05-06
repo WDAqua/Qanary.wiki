@@ -1,14 +1,14 @@
-If you plan to integrate a new component using the Qanary methodology we have created a template you can reuse. You can find it here: [https://github.com/WDAqua/Qanary/tree/master/qanary_component-example].
+If you plan to integrate a new component using the Qanary methodology we have created a template you can reuse. You can find it [here](https://github.com/WDAqua/Qanary/tree/master/qanary_component-example).
 
 This code out of the box will give you a web-service, with a REST-FUL interface aligned to the Qanary methodology, that automatically registers at the pipeline component so that everyone can see an use it. 
 
-The general configuration file for a component can be found at [configuration file](https://github.com/WDAqua/Qanary/blob/master/qanary_component-example/src/main/resources/config/application.properties). Important variables are:
+The general configuration file for this component can be found at [configuration file](https://github.com/WDAqua/Qanary/blob/master/qanary_component-example/src/main/resources/config/application.properties). Important variables are:
 
 - server.port, defining at what port the web-service starts
 - spring.application.name, defining the name of your component that will be seen in the pipeline component
 - spring.boot.admin.url, defines where the the web-service tries to register
 
-So you have to change the variables accordingly. The actual functionality of your component has to be placed in [https://github.com/WDAqua/Qanary/blob/master/qanary_component-example/src/main/java/eu/wdaqua/qanary/examplecomponent/ExampleQanaryComponent.java]. You can look at any other component that was already implemented. For example the [AGDISTIS component](https://github.com/WDAqua/Qanary/blob/master/qanary_component-AGDISTIS-NED/src/main/java/eu/wdaqua/qanary/agdistis/Agdistis.java). 
+You have to change the variables accordingly. The actual functionality of your component has to be placed in [https://github.com/WDAqua/Qanary/blob/master/qanary_component-example/src/main/java/eu/wdaqua/qanary/examplecomponent/ExampleQanaryComponent.java]. You can look at any other component that was already implemented. A good choice is to take a component that has the same or similar functionality. A NED component is for example [AGDISTIS component](https://github.com/WDAqua/Qanary/blob/master/qanary_component-AGDISTIS-NED/src/main/java/eu/wdaqua/qanary/agdistis/Agdistis.java). 
 
 We follow a 4 step subdivision.
 
@@ -21,8 +21,8 @@ We follow a 4 step subdivision.
 `		+"FROM <"+namedGraph+"> "`<br />
 `		+"WHERE {?questionuri a qa:Question}";`<br />
 `ResultSet result=selectTripleStore(sparql,endpoint);`<br />
-`String uriQuestion=result.next().getResource("questionuri").toString();`
-3- Execute the actual computations.
-4- Push the computed information back to the triplestore using an appropriate annotation. 
+`String uriQuestion=result.next().getResource("questionuri").toString();`<br />
+3- Execute the actual computations.<br />
+4- Push the computed information back to the triplestore using an appropriate annotation. <br /><br />
 
 That's it.  

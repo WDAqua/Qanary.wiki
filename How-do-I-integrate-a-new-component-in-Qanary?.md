@@ -22,4 +22,7 @@ We follow a 4 step subdivision.
 `		+"WHERE {?questionuri a qa:Question}";`<br />
 `ResultSet result=selectTripleStore(sparql,endpoint);`<br />
 `String uriQuestion=result.next().getResource("questionuri").toString();`
-3- 
+3- Execute the actual computations.
+4- Push the computed information back to the triplestore using an appropriate annotation. 
+
+That's it.  

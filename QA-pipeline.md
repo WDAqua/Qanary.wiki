@@ -8,8 +8,3 @@ It provides the following RESTful APIs:
 "question=YOUR_QUESTION"<br />
 "components=LIST_OF_COMPONENTS"<br />
 where LIST_OF_COMPONENTS is a string containing the ordered list of components that should annotate the question, i.e. "components=FOX_NER ,DBpedia-Spotlight-NED"
-
-- POST on /inputtextquestion
-with body <br/>
-
-- 

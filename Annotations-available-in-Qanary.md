@@ -15,5 +15,7 @@ We use as a running example the question "In which city was Barack Obama born?"
         - **AnnotationOfRelation:** This annotation can be used to link a part of the question to a URI referring to a relation. In the question above we can link the text "born" to the URI "http://dbpedia.org/ontology/birthPlace".
         - **AnnotationOfClass:** This annotation can be used to link a part of the question to a URI referring to a class. In the question above we can link the text "city" to the URI "http://dbpedia.org/resource/Place".
 - **AnnotationOfAnswer**:  
-    - **AnnotationOfAnswerFormat**
-    - **AnnotationOfAnswerType**
+    - **AnnotationOfAnswerFormat:**
+    - **AnnotationOfAnswerType:**
+- **AnnotationOfDataset:**
+    - **AnnotationOfEndpointOfDataset:** This annotation over the dataset contains in the body the URI of an endpoint where the answer for the question can be retrieved. 

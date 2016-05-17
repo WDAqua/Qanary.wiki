@@ -1,7 +1,7 @@
 We implemented component wrappers for well known components dedicated to the tasks of named entity identification/recognition (NEI) and named entity disambiguation (NED), which are fundamental steps in the state-of-the-art QA pipelines. 
     Hence, these components are populating the ecosystem established by Qanary and can now be easily reused for new QA systems, i.e they are integrable just by configuration. There are 9 sub resources in this group, which are the wrappers for particular NER/NED components. Following this interaction principle, the wrapper components for the following tools/approaches, which are pluggable into the Qanary reference implementation:
 
-- R1.1: qa Vocabulary: The qa vocabulary is designed to be extensible so as to not constrain the creativity of the QA community. We have extended the qa vocabulary with a standard NER and NED representation. The complete vocabulary can be find at the persistant URI [https: //w3id.org/wdaqua/qanary#](https: //w3id.org/wdaqua/qanary#)
+- R1.1: qa Vocabulary: The qa vocabulary is designed to be extensible so as to not constrain the creativity of the QA community. We have extended the qa vocabulary with a standard NER and NED representation. The complete vocabulary can be find at the persistant URI [https://w3id.org/wdaqua/qanary#](https://w3id.org/wdaqua/qanary#)
  .
 
 - R1.2: Stanford NER (NER) is a standard NLP tool that can be used to spot entities for any ontology, but only for languages where a model is available (currently English, German, Spanish and Chinese). The resource wrapper can be find at the link: https://github.com/WDAqua/Qanary/tree/master/qanary_component-stanford-NER.

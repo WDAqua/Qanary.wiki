@@ -4,3 +4,7 @@
 
 <br/><big><strong>Welcome to the Qanary wiki :)</strong></big><br/><br/>
 </p> 
+
+
+
+(See the navigation Tab on the right)

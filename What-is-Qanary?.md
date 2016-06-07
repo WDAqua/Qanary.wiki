@@ -1,1 +1,2 @@
 Qanary is a methodology that allows to construct and share resources to build QA systems. It is part of the [WDAqua project](http://wdaqua.informatik.uni-bonn.de) where question answering systems are researched and developed.
+(See the navigation Tab on the right)

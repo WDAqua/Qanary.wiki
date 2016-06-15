@@ -1,4 +1,4 @@
-If you plan to integrate a new component using the Qanary methodology we have created a template you can reuse. You can find it [here](https://github.com/WDAqua/Qanary/tree/master/qanary_component-example).
+If you plan to integrate a new component using the Qanary methodology we have created a template you can reuse. You can find it [here](https://github.com/WDAqua/Qanary/tree/master/qanary_component-example). If you have problems do not hesitate to contact us. 
 
 This code out of the box will give you a web-service, with a REST-FUL interface aligned to the Qanary methodology, that automatically registers at the pipeline component so that everyone can see an use it. 
 

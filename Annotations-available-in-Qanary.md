@@ -13,7 +13,7 @@ We use as a running example the question "In which city was Barack Obama born?"
     - **AnnotationOfEntity:** This annotation can be used to link a part of the question to a URI referring to an instance, a relation or a class. These annotations have in the target a selector and the body contains the URI.
         - **AnnotationOfInstance:** This annotation can be used to link a part of the question to a URI referring to an instance. In the question above we can link the text "Barack Obama" to the URI "http://dbpedia.org/resource/Barack_Obama".
         - **AnnotationOfRelation:** This annotation can be used to link a part of the question to a URI referring to a relation. In the question above we can link the text "born" to the URI "http://dbpedia.org/ontology/birthPlace".
-        - **AnnotationOfClass:** This annotation can be used to link a part of the question to a URI referring to a class. In the question above we can link the text "city" to the URI "http://dbpedia.org/resource/Place".
+        - **AnnotationOfClass:** This annotation can be used to link a part of the question to a URI referring to a class. In the question above we can link the text "city" to the URI "http://dbpedia.org/ontology/City".
 - **AnnotationOfAnswer**:  
     - **AnnotationOfAnswerFormat:**
     - **AnnotationOfAnswerType:**

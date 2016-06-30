@@ -29,7 +29,6 @@ We follow a 4 step subdivision.
 String endpoint=QanaryMessage.getEndpoint().toASCIIString();
 String namedGraph=QanaryMessage.getInGraph().toASCIIString();
 ```
-
 2. Retrieve the information from the named graph that are needed for your computations. For example if you need to retrieve the URI where the question is exposed you can do:
 ```
 String sparql = "PREFIX qa:<http://www.wdaqua.eu/qa#> "
@@ -39,9 +38,7 @@ String sparql = "PREFIX qa:<http://www.wdaqua.eu/qa#> "
 ResultSet result=selectTripleStore(sparql,endpoint);
 String uriQuestion=result.next().getResource("questionuri").toString();
 ```
-
 3. Execute the actual computations.
-
 4. Push the computed information back to the triplestore using an appropriate annotation.
 
 That's it.  

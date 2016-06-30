@@ -38,7 +38,7 @@ String sparql = "PREFIX qa:<http://www.wdaqua.eu/qa#> "
 ResultSet result=selectTripleStore(sparql,endpoint);
 String uriQuestion=result.next().getResource("questionuri").toString();
 ```
-3- Execute the actual computations.
+3- Execute the actual computations.<br>
 4- Push the computed information back to the triplestore using an appropriate annotation.
 
 That's it.  

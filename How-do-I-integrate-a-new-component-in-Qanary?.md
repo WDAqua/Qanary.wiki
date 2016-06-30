@@ -1,4 +1,14 @@
-If you plan to integrate a new component using the Qanary methodology we have created a template you can reuse. You can find it [here](https://github.com/WDAqua/Qanary/tree/master/qanary_component-example). If you have problems do not hesitate to contact us. 
+If you plan to integrate a new component using the Qanary methodology we have created a maven archetype that you can use to generate your project skeleton. To create a new wrapper for your Qanary component execute the following command:
+`mvn archetype:generate \
+`       -DarchetypeGroupId=eu.wdaqua.qanary.component \
+`	-DarchetypeArtifactId=qa.qanarycomponent-archetype \
+`	-DarchetypeVersion=0.1.0 \
+`	-DgroupId=eu.wdaqua.qanary.component \
+`	-DartifactId=<your-project-name> \
+`	-Dversion=<your-project-version> \
+`	-Dpackage=<your-source-package> \
+`	-Dclassname=<your-component-name> \
+`	-DinteractiveMode=false   
 
 This code out of the box will give you a web-service, with a REST-FUL interface aligned to the Qanary methodology, that automatically registers at the pipeline component so that everyone can see an use it. 
 

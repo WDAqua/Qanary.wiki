@@ -1,2 +1,1 @@
-Qanary is a methodology that allows to construct and share resources to build QA systems. It is part of the [WDAqua project](http://wdaqua.informatik.uni-bonn.de) where question answering systems are researched and developed.
-(See the navigation Tab on the right)
+Qanary is a methodology that allows to create, share and use components for Question Answering systems in an open ecosystem. It is part of the [WDAqua research project](http://wdaqua.eu) which addresses the whole pipeline of question answering: (1) understand a spoken question, (2) analyse the question’s text, (3) find data to answer the question, and (4) present the answer(s).

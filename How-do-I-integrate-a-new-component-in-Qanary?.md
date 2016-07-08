@@ -12,7 +12,7 @@ mvn archetype:generate \
        -DinteractiveMode=false
 ```
 
-This code out of the box will give you a web-service, with a REST-FUL interface aligned to the Qanary methodology, that automatically registers at the pipeline component so that everyone can see an use it. 
+This code out of the box will give you a web-service, with a RESTful interface aligned to the Qanary methodology, that automatically registers at the pipeline component so that everyone can see an use it. 
 
 The general configuration file for this component can be found at [configuration file](https://github.com/WDAqua/Qanary/blob/master/qanary_component-example/src/main/resources/config/application.properties). Important variables are:
 

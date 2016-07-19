@@ -1,5 +1,6 @@
-If you plan to integrate a new component using the Qanary methodology we have created a maven archetype that you can use to generate your project skeleton. To create a new wrapper for your Qanary component execute the following command:
+If you plan to integrate a new component using the Qanary methodology we have created a maven archetype that you can use to generate your project skeleton. To create a new wrapper for your Qanary component execute the following commands:
 ```
+mvn install
 mvn archetype:generate \
        -DarchetypeGroupId=eu.wdaqua.qanary.component \
        -DarchetypeArtifactId=qa.qanarycomponent-archetype \

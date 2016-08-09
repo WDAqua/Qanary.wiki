@@ -1,6 +1,7 @@
-If you plan to integrate a new component using the Qanary methodology we have created a maven archetype that you can use to generate your project skeleton. To create a new wrapper for your Qanary component execute the following commands:
+If you plan to integrate a new component using the Qanary methodology we have created a maven archetype that you can use to generate your project skeleton. First of all, go to the project folder `qanary-component-archetype` and run `mvn install`. This will install the maven archetype `qa.qanarycomponent-archetype` for creating new qanary wrappers in your local maven repository.
+
+Afterwards, in order to create a new wrapper for your Qanary component execute the following command in the project root folder:
 ```
-mvn install
 mvn archetype:generate \
        -DarchetypeGroupId=eu.wdaqua.qanary.component \
        -DarchetypeArtifactId=qa.qanarycomponent-archetype \
@@ -13,9 +14,29 @@ mvn archetype:generate \
        -DinteractiveMode=false
 ```
 
-This code out of the box will give you a web-service, with a RESTful interface aligned to the Qanary methodology, that automatically registers at the pipeline component so that everyone can see an use it. 
+This command will generate a project with the following structure:
+.
+├── docker
+|   └── Dockerfile
+├── src
+|   ├── main
+|       ├── java
+|           └── eu.wdaqua.qanary.<component-name>
+|               ├── Application.java
+|               └── <component-name>.java
+|       └── resources
+|           ├── config
+|               └── application.properties
+|           └── templates
+|               └── description.html
+|   └── test
+|       └── eu.wdaqua.qanary.test
+|       └── TestQanaryServiceController.java
+└── pom.xml
 
-The general configuration file for this component can be found at [configuration file](https://github.com/WDAqua/Qanary/blob/master/qanary_component-example/src/main/resources/config/application.properties). Important variables are:
+This code out of the box will give you a web-service, with a RESTful interface aligned to the Qanary methodology, that automatically registers at the pipeline component so that everyone can see and use it. Follow the instructions inside the code and configuration files. 
+
+The general configuration file for this component is `application.properties`. Important variables are the following:
 
 - `server.port`, defining at what port the web-service starts
 - `spring.application.name`, defining the name of your component that will be seen in the pipeline component
@@ -23,7 +44,7 @@ The general configuration file for this component can be found at [configuration
 
 You have to change the variables accordingly. The actual functionality of your component has to be placed in [https://github.com/WDAqua/Qanary/blob/master/qanary_component-example/src/main/java/eu/wdaqua/qanary/examplecomponent/ExampleQanaryComponent.java]. You can look at any other component that was already implemented. A good choice is to take a component that has the same or similar functionality. A NED component is for example [AGDISTIS component](https://github.com/WDAqua/Qanary/blob/master/qanary_component-AGDISTIS-NED/src/main/java/eu/wdaqua/qanary/agdistis/Agdistis.java). 
 
-We follow a 4 step subdivision.
+We follow a 4 step methodology.
 
 1- Retrieve the information of the endpoint and the named graph. This is simple as:
 ```

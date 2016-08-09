@@ -15,6 +15,7 @@ mvn archetype:generate \
 ```
 
 This command will generate a project with the following structure:
+```
 .
 ├── docker
 |   └── Dockerfile
@@ -33,6 +34,7 @@ This command will generate a project with the following structure:
 |       └── eu.wdaqua.qanary.test
 |       └── TestQanaryServiceController.java
 └── pom.xml
+```
 
 This code out of the box will give you a web-service, with a RESTful interface aligned to the Qanary methodology, that automatically registers at the pipeline component so that everyone can see and use it. Follow the instructions inside the code and configuration files. 
 

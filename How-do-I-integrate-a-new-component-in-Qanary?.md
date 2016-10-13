@@ -44,7 +44,7 @@ The general configuration file for this component is `application.properties`. I
 - `spring.application.name`, defining the name of your component that will be seen in the pipeline component
 - `spring.boot.admin.url`, defines where the the web-service tries to register
 
-You have to change the variables accordingly. The actual functionality of your component has to be placed in [https://github.com/WDAqua/Qanary/blob/master/qanary_component-example/src/main/java/eu/wdaqua/qanary/examplecomponent/ExampleQanaryComponent.java]. You can look at any other component that was already implemented. A good choice is to take a component that has the same or similar functionality. A NED component is for example [AGDISTIS component](https://github.com/WDAqua/Qanary/blob/master/qanary_component-AGDISTIS-NED/src/main/java/eu/wdaqua/qanary/agdistis/Agdistis.java). 
+You have to change the variables accordingly. You can look at any other component that was already implemented. A good choice is to take a component that has the same or similar functionality. A NED component is for example [AGDISTIS component](https://github.com/WDAqua/Qanary/blob/master/qanary_component-AGDISTIS-NED/src/main/java/eu/wdaqua/qanary/agdistis/Agdistis.java). 
 
 We follow a 4 step methodology.
 

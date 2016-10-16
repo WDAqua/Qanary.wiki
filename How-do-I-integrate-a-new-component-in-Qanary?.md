@@ -14,7 +14,7 @@ mvn archetype:generate \
        -DinteractiveMode=false
 ```
 
-For example with \<your-project-name\>=qanary_component-MyComponent, \<your-project-version\>=0.0.1, \<your-source-package\>=eu.wdaqua.qanary.mypackage, \<your-component-name\>=MyComponent. This command will generate a project with the following structure:
+For example with \<your-project-name\>=qa.qanary_component-MyComponent, \<your-project-version\>=0.0.1, \<your-source-package\>=eu.wdaqua.qanary.mypackage, \<your-component-name\>=MyComponent. This command will generate a project with the following structure:
 ```
 .
 ├── docker

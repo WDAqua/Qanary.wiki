@@ -14,7 +14,20 @@ mvn archetype:generate \
        -DinteractiveMode=false
 ```
 
-For example with \<your-project-name\>=qa.qanary_component-MyComponent, \<your-project-version\>=0.0.1, \<your-source-package\>=eu.wdaqua.qanary.mypackage, \<your-component-name\>=MyComponent. This command will generate a project with the following structure:
+For example the following command
+```
+mvn archetype:generate \
+       -DarchetypeGroupId=eu.wdaqua.qanary.component \
+       -DarchetypeArtifactId=qa.qanarycomponent-archetype \
+       -DarchetypeVersion=0.1.0 \
+       -DgroupId=eu.wdaqua.qanary.component \
+       -DartifactId=qa.qanary_component-MyComponent \
+       -Dversion=0.0.1 \
+       -Dpackage=eu.wdaqua.qanary.mypackage \
+       -Dclassname=MyComponent \
+       -DinteractiveMode=false
+```
+will generate a project with name `qanary_component-MyComponent` the following structure:
 ```
 .
 ├── docker
@@ -22,9 +35,9 @@ For example with \<your-project-name\>=qa.qanary_component-MyComponent, \<your-p
 ├── src
 |   ├── main
 |       ├── java
-|           └── eu.wdaqua.qanary.<component-name>
+|           └── eu.wdaqua.qanary.mypackage
 |               ├── Application.java
-|               └── <component-name>.java
+|               └── MyComponent.java
 |       └── resources
 |           ├── config
 |               └── application.properties

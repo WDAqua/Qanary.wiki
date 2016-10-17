@@ -33,5 +33,12 @@ In Qanary we try to follow the hard-and-fast rules for writing Java programs pre
 ## Writing tests
 Write unit tests for new code you create.
 
+## Versioning
+We follow the semantic versioning policy (for more see http://semver.org/):
+Given a version number MAJOR.MINOR.PATCH, increment the:
+- MAJOR version when you make incompatible API changes,
+- MINOR version when you add functionality in a backwards-compatible manner, and
+- PATCH version when you make backwards-compatible bug fixes.
+
 ## Code reviews
 TODO

@@ -7,4 +7,4 @@ So if researchers have a new EL tool, they can integrate their component in Qana
 
 - R2.2 Dataset of Annotated Questions for Processing in QA systems
 Here, we present a new dataset with questions of the QALD-6 benchmark, which are completely annotated with disambiguated named entities (DBpedia resource URIs) computed by applying our benchmarking to the EL configuration ( we performed evaluation by integrating R1.2-R1.8 into QA pipeline (R1.9) ). This dataset contains 267 questions (out of 350 questions in QALD-6 training set) because the components could not able to annotate the rest. A Turtle file, representing the results in terms of the qa vocabulary can be found at: 
-https://github.com/WDAqua/Qanary/tree/master/ISWC-results/completly_annotated_questions
+https://github.com/WDAqua/Qanary/tree/master/SWJ-results/completly_annotated_questions

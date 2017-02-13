@@ -5,7 +5,7 @@
 - [How do I integrate a new component in Qanary?](https://github.com/WDAqua/Qanary/wiki/How-do-I-integrate-a-new-component-in-Qanary%3F)
 - [FAQ for Developers](https://github.com/WDAqua/Qanary/wiki/Frequently-Asked-Questions)
 - [Contribution guidelines](https://github.com/WDAqua/Qanary/wiki/Contribution-guidelines)
-- [Resources presented at SWJ](https://github.com/WDAqua/Qanary/wiki/Resources-presented-at-SWJ)
+- [Resources presented at ICWE](https://github.com/WDAqua/Qanary/wiki/Resources-presented-at-SWJ)
      - [Qanary Components (R1)](https://github.com/WDAqua/Qanary/wiki/Qanary-Components-(R1))
      - [Entity Linking Benchmark for QA (R2)](https://github.com/WDAqua/Qanary/wiki/Entity-Linking-Benchmark-for-QA-(R2))
 - Publication

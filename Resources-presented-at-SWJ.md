@@ -1,4 +1,4 @@
-We presented the following resources to SWJ:
+We presented the following resources to ICWE:
 
 1-  [Qanary Components (R1)](https://github.com/WDAqua/Qanary/wiki/Qanary-Components-(R1))
 

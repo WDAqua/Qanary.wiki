@@ -1,0 +1,1 @@
+Hello, This page illustrate step by step procedure of integrating a new component into Qanary architecture.

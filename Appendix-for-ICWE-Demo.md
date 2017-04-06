@@ -9,3 +9,25 @@ To illustrate rapid engineering of QA Systems using Qanary Architecture, we prov
 * Open the Maven project in your IDE. The new component automatically appears in the list of components displayed in IDE. 
 ![](https://github.com/WDAqua/Qanary/blob/kulsingh-images/toolbar.JPG)
 
+* The component is completely runnable. However, the component body is not implemented.
+![](https://github.com/WDAqua/Qanary/blob/kulsingh-images/firstcode.JPG)
+
+* Add the SPARQL SELECT query to the component body to retrieve the textual question from the triplestore (we use Stardog).
+![](https://github.com/WDAqua/Qanary/blob/kulsingh-images/question.JPG)
+
+* Use a simple string matcher to identify the sub-string “real name of” in the textual question (mapped to dbp:alterEgo). 
+
+* Store this information within the triplestore using a SPARQL INSERT query. The text indexes of the matcher are used as well as the DBpedia property dbp:alterEgo.
+![](https://github.com/WDAqua/Qanary/blob/kulsingh-images/sparql.JPG)
+* Now the component is ready w.r.t. the demanded functionality.
+*  Next the service composition is initialized: run the reference implementation _(java -jar qa.pipeline-0.1.0.jar)_, start the new component _(java -jar qanary_component-Realnamerelationidentifier-0.1.0.jar)_, start the Qanary component DBpedia Spotlight _(java -jar qa.DBpedia.Spotlight-NED-0.1.0.jar)_. Call the AdminServer at **http://localhost:8080** where three components are shown now.
+* Execute this three component sub-workflow of the whole process - using **http://localhost:8080/startquestionansweringwithaudioquestion** - to show that the data is stored in the triplestore (use Stardog web interface at **http://localhost:5820/** to show the presence of the data in the triplestore).
+![](https://github.com/WDAqua/Qanary/blob/kulsingh-images/pipeline.JPG)
+* Iteratively extend the workflow to a complete QA system by adding a SPARQL query generator and SPARQL query executor. Due to the characteristics of the approach not only the mentioned question can be answered, but at least 700 other (based on the DBpedia KB).
+
+* This conclude the integration of a newly developed component into Qanary following easy hassle free integration steps.
+
+
+
+
+

@@ -7,5 +7,5 @@ To illustrate rapid engineering of QA Systems using Qanary Architecture, we prov
 * mvn archetype:generate \ -DarchetypeGroupId=eu.wdaqua.qanary.component \ -DarchetypeArtifactId=**qa.qanarycomponent-archetype** \ -DarchetypeVersion=0.1.0 \ -DgroupId=eu.wdaqua.qanary.component \ -DartifactId=qanary_component-realnamerelationidentifier \ -Dversion=0.1.0 \ -Dpackage=**eu.wdaqua.qanary.realnamerelationidentifier** \ -Dclassname=**RealNameRelationIdentifier** \ -DinteractiveMode=false
 * The previous step creates the component name qanary_component-realnamerelationidentifier.
 * Open the Maven project in your IDE. The new component automatically appears in the list of components displayed in IDE. 
-![](Qanary/toolbar.JPG)
+![](https://github.com/WDAqua/Qanary/blob/kulsingh-images/toolbar.JPG)
 

@@ -1,6 +1,6 @@
 This page illustrates step by step procedure of integrating a new component into Qanary architecture.
 
-To illustrate rapid engineering of QA Systems using Qanary Architecture, we provide demo of the creation of a component for answering the question **“What is the real name of Batman”**, i.e., a component that identifies relation present in input question. For instance, in the mentioned question, the component identifies _dbp:alterEgo_ as relation, i.e., a DBpedia property. The component can be integrated in Qanary ecosystem by wrapping the functionality into a Qanary component and to create Qanary QA system following this step by step procedure:
+To illustrate rapid engineering of QA Systems using Qanary Architecture, we provide demo of the creation of a component for answering the question **“What is the real name of Batman?”**, i.e., a component that identifies relation present in input question. For instance, in the mentioned question, the component identifies _dbp:alterEgo_ as relation, i.e., a DBpedia property. The component can be integrated in Qanary ecosystem by wrapping the functionality into a Qanary component and to create Qanary QA system following this step by step procedure:
 * Checkout the Qanary project from Github:
 ```
 git clone https://github.com/WDAqua/Qanary

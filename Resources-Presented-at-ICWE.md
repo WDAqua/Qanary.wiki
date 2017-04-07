@@ -56,7 +56,7 @@ publi class RealNameRelationIdentifier extends QanaryComponent {
             String uriQuestion = result.next().getResource("questionuri").toString();
             logger.info("Uri of the question: {}", uriQuestion);
 ```
-* Use a simple string matcher to identify the sub-string “real name of” in the textual question (mapped to dbp:alterEgo). 
+* Use a simple string matcher to identify the sub-string “real name of” in the textual question (mapped to dbp:alterEgo) and identify the start (START) and end (END) position of it.
 
 * Store this information within the triplestore using a SPARQL INSERT query. The text indexes of the matcher are used as well as the DBpedia property dbp:alterEgo.
 
@@ -72,11 +72,10 @@ publi class RealNameRelationIdentifier extends QanaryComponent {
                             + "  ?a oa:hasTarget [ "
                             + "           a    oa:SpecificResource; "
                             + "           oa:hasSource    <" + uriQuestion + ">; "
-                            + "           oa:hasRelation  [ "
-                            + "                    a oa:Relation ; "
-                            + "                    oa:Relation dbp:alterEgo "
-                            + "           ] "
-                            + "  ] . "
+                            + "              oa:start \"" + START + "\"^^xsd:nonNegativeInteger ; " //
+                            + "              oa:end  \"" + END + "\"^^xsd:nonNegativeInteger  " //
+                            + "  ] ; "
+                            + "     oa:hasBody dbp:alterEgo ;";
                             + "     oa:annotatedBy <http://relationidentifier.com> ; "
                             + "	    oa:AnnotatedAt ?time  "
                             + "}} "
@@ -95,7 +94,6 @@ publi class RealNameRelationIdentifier extends QanaryComponent {
 * Iteratively extend the workflow to a complete QA system by adding a SPARQL query generator and SPARQL query executor. Due to the characteristics of the approach not only the mentioned question can be answered, but at least 700 other (based on the DBpedia KB).
 
 * This conclude the integration of a newly developed component into Qanary following easy hassle free integration steps.
-
 
 
 

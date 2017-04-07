@@ -56,7 +56,7 @@ publi class RealNameRelationIdentifier extends QanaryComponent {
             String uriQuestion = result.next().getResource("questionuri").toString();
             logger.info("Uri of the question: {}", uriQuestion);
 ```
-* Use a simple string matcher to identify the sub-string “real name of” in the textual question (mapped to dbp:alterEgo) and identify the start (START) and end (END) position of it.
+* Use a simple string matcher to identify the sub-string “real name of” in the textual question (mapped to dbp:alterEgo) and identify the start (l.START) and end (l.END) position of it.
 
 * Store this information within the triplestore using a SPARQL INSERT query. The text indexes of the matcher are used as well as the DBpedia property dbp:alterEgo.
 
@@ -72,8 +72,8 @@ publi class RealNameRelationIdentifier extends QanaryComponent {
                             + "  ?a oa:hasTarget [ "
                             + "           a    oa:SpecificResource; "
                             + "           oa:hasSource    <" + uriQuestion + ">; "
-                            + "              oa:start \"" + START + "\"^^xsd:nonNegativeInteger ; " //
-                            + "              oa:end  \"" + END + "\"^^xsd:nonNegativeInteger  " //
+                            + "              oa:start \"" + l.START + "\"^^xsd:nonNegativeInteger ; " //
+                            + "              oa:end  \"" + l.END + "\"^^xsd:nonNegativeInteger  " //
                             + "  ] ; "
                             + "     oa:hasBody dbp:alterEgo ;";
                             + "     oa:annotatedBy <http://relationidentifier.com> ; "

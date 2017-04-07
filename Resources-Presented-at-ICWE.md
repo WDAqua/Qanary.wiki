@@ -4,17 +4,58 @@ To illustrate rapid engineering of QA Systems using Qanary Architecture, we prov
 * Checkout the Qanary project from Github(git clone https://github.com/WDAqua/Qanary)
 * In project folder qanary-component-archetype, run mvn install. This installs the Maven archetype qa.qanarycomponent-archetype for creating new Qanary components in the local maven repository.
 * To create a new wrapper for new Qanary component, execute the following command in the project root folder: 
-* mvn archetype:generate \ -DarchetypeGroupId=eu.wdaqua.qanary.component \ -DarchetypeArtifactId=**qa.qanarycomponent-archetype** \ -DarchetypeVersion=0.1.0 \ -DgroupId=eu.wdaqua.qanary.component \ -DartifactId=qanary_component-realnamerelationidentifier \ -Dversion=0.1.0 \ -Dpackage=**eu.wdaqua.qanary.realnamerelationidentifier** \ -Dclassname=**RealNameRelationIdentifier** \ -DinteractiveMode=false
+```
+mvn archetype:generate \
+       -DarchetypeGroupId=eu.wdaqua.qanary.component \
+       -DarchetypeArtifactId=qa.qanarycomponent-archetype \
+       -DarchetypeVersion=0.1.0 \
+       -DgroupId=eu.wdaqua.qanary.component \
+       -DartifactId=qa.qanary_component-MyComponent \
+       -Dversion=0.0.1 \
+       -Dpackage=eu.wdaqua.qanary.realnamerelationidentifier \
+       -Dclassname=RealNameRelationIdentifier \
+       -DinteractiveMode=false
+```
 * The previous step creates the component name qanary_component-realnamerelationidentifier.
 * Open the Maven project in your IDE. The new component automatically appears in the list of components displayed in IDE. 
 ![](https://github.com/WDAqua/Qanary/blob/kulsingh-images/toolbar.JPG)
 
 * The component is completely runnable. However, the component body is not implemented.
-![](https://github.com/WDAqua/Qanary/blob/kulsingh-images/firstcode.JPG)
+
+```
+import java.net.URLEncoder;
+import java.util.ArrayList;
+
+@Component
+publi class RealNameRelationIdentifier extends QanaryComponent {
+	private static final Logger logger = LoggerFactory.getLogger(RealNameRelationIdentifier.class);
+
+	/**
+	 * implement this method encapsulating the functionality of your Qanary
+	 * component
+	 */
+	@Override
+	public QanaryMessage process(QanaryMessage QanaryMessage) {
+		
+
+		try
+		{
+			long startTime = System.currentTimeMillis();
+            logger.info("process: {}", QanaryMessage);
+```
 
 * Add the SPARQL SELECT query to the component body to retrieve the textual question from the triplestore (we use Stardog).
-![](https://github.com/WDAqua/Qanary/blob/kulsingh-images/question.JPG)
 
+```
+ //Retrieve the uri where the question is exposed
+            String sparql = "PREFIX qa:<http://www.wdaqua.eu/qa#> "
+                    + "SELECT ?questionuri "
+                    + "FROM <" + namedGraph + "> "
+                    + "WHERE {?questionuri a qa:Question}";
+            ResultSet result = selectTripleStore(sparql, endpoint);
+            String uriQuestion = result.next().getResource("questionuri").toString();
+            logger.info("Uri of the question: {}", uriQuestion);
+```
 * Use a simple string matcher to identify the sub-string “real name of” in the textual question (mapped to dbp:alterEgo). 
 
 * Store this information within the triplestore using a SPARQL INSERT query. The text indexes of the matcher are used as well as the DBpedia property dbp:alterEgo.

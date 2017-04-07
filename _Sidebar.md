@@ -5,8 +5,8 @@
 - [How do I integrate a new component in Qanary?](https://github.com/WDAqua/Qanary/wiki/How-do-I-integrate-a-new-component-in-Qanary%3F)
 - [FAQ for Developers](https://github.com/WDAqua/Qanary/wiki/Frequently-Asked-Questions)
 - [Contribution guidelines](https://github.com/WDAqua/Qanary/wiki/Contribution-guidelines)
-- [Resources presented at ICWE](https://github.com/WDAqua/Qanary/wiki/Resources-presented-at-SWJ)
+- [Resources presented at ICWE](https://github.com/WDAqua/Qanary/wiki/Resources-presented-at-the-International-Conference-on-Web-Engineering-2017-(ICWE-2017))
      - [Qanary Components (R1)](https://github.com/WDAqua/Qanary/wiki/Qanary-Components-(R1))
      - [Entity Linking Benchmark for QA (R2)](https://github.com/WDAqua/Qanary/wiki/Entity-Linking-Benchmark-for-QA-(R2))
-- Publication
+     - [Demo: How to Create a Question Answering System capable of Analyzing the Question "What is the real name of Batman?"](https://github.com/WDAqua/Qanary/wiki/Demo:-How-to-Create-a-Question-Answering-System-capable-of-Analyzing-the-Question-%22What-is-the-real-name-of-Batman%3F%22)
 - [Who do I talk to?](https://github.com/WDAqua/Qanary/wiki/Who-do-I-talk-to%3F)

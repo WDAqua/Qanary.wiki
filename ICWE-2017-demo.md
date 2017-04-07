@@ -1,0 +1,1 @@
+Please see [Demo: How to Create a Question Answering System capable of Analyzing the Question "What is the real name of Batman?"](https://github.com/WDAqua/Qanary/wiki/Demo:-How-to-Create-a-Question-Answering-System-capable-of-Analyzing-the-Question-%22What-is-the-real-name-of-Batman%3F%22) and have fun.

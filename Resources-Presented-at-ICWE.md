@@ -59,7 +59,35 @@ publi class RealNameRelationIdentifier extends QanaryComponent {
 * Use a simple string matcher to identify the sub-string “real name of” in the textual question (mapped to dbp:alterEgo). 
 
 * Store this information within the triplestore using a SPARQL INSERT query. The text indexes of the matcher are used as well as the DBpedia property dbp:alterEgo.
-![](https://github.com/WDAqua/Qanary/blob/kulsingh-images/sparql.JPG)
+
+```
+ for (Spot l : spots) {
+                    sparql = "prefix qa: <http://www.wdaqua.eu/qa#> "
+                            + "prefix oa: <http://www.w3.org/ns/openannotation/core/> "
+                            + "prefix xsd: <http://www.w3.org/2001/XMLSchema#> "
+                            + "prefix dbp: <http://dbpedia.org/property/> "
+                            + "INSERT { "
+                            + "GRAPH <" + namedGraph + "> { "
+                            + "  ?a a qa:AnnotationOfRelation . "
+                            + "  ?a oa:hasTarget [ "
+                            + "           a    oa:SpecificResource; "
+                            + "           oa:hasSource    <" + uriQuestion + ">; "
+                            + "           oa:hasRelation  [ "
+                            + "                    a oa:Relation ; "
+                            + "                    oa:Relation dbp:alterEgo "
+                            + "           ] "
+                            + "  ] . "
+                            + "     oa:annotatedBy <http://relationidentifier.com> ; "
+                            + "	    oa:AnnotatedAt ?time  "
+                            + "}} "
+                            + "WHERE { "
+                            + "BIND (IRI(str(RAND())) AS ?a) ."
+                            + "BIND (now() as ?time) "
+                            + "}";
+                    logger.info("Sparql query {}", sparql);
+                    loadTripleStore(sparql, endpoint);
+            }
+```            
 * Now the component is ready w.r.t. the demanded functionality.
 *  Next the service composition is initialized: run the reference implementation _(java -jar qa.pipeline-0.1.0.jar)_, start the new component _(java -jar qanary_component-Realnamerelationidentifier-0.1.0.jar)_, start the Qanary component DBpedia Spotlight _(java -jar qa.DBpedia.Spotlight-NED-0.1.0.jar)_. Call the AdminServer at **http://localhost:8080** where three components are shown now.
 * Execute this three component sub-workflow of the whole process - using **http://localhost:8080/startquestionansweringwithaudioquestion** - to show that the data is stored in the triplestore (use Stardog web interface at **http://localhost:5820/** to show the presence of the data in the triplestore).

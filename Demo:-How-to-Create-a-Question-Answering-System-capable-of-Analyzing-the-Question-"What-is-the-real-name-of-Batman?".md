@@ -9,6 +9,7 @@ git clone https://github.com/WDAqua/Qanary
 ```
 mvn install
 ```
+Note: To skip the Docker image creation you can use ``mvn -DskipDockerBuild install``
 * To create a new Qanary component, execute the following command in the project root folder: 
 ```
 mvn archetype:generate \

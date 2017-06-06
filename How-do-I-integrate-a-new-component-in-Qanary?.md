@@ -7,7 +7,7 @@ Afterwards, in order to create a new wrapper for your Qanary component execute t
 mvn archetype:generate \
        -DarchetypeGroupId=eu.wdaqua.qanary.component \
        -DarchetypeArtifactId=qa.qanarycomponent-archetype \
-       -DarchetypeVersion=0.1.0 \
+       -DarchetypeVersion=0.1.1 \
        -DgroupId=eu.wdaqua.qanary.component \
        -DartifactId=<your-project-name> \
        -Dversion=<your-project-version> \
@@ -21,7 +21,7 @@ For example, the following command will generate a project with name `qanary_com
 mvn archetype:generate \
        -DarchetypeGroupId=eu.wdaqua.qanary.component \
        -DarchetypeArtifactId=qa.qanarycomponent-archetype \
-       -DarchetypeVersion=0.1.0 \
+       -DarchetypeVersion=0.1.1 \
        -DgroupId=eu.wdaqua.qanary.component \
        -DartifactId=qa.qanary_component-MyComponent \
        -Dversion=0.0.1 \

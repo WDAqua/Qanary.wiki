@@ -51,24 +51,18 @@ publi class RealNameRelationIdentifier extends QanaryComponent {
             logger.info("process: {}", QanaryMessage);
 ```
 
-* Add the SPARQL SELECT query to the component body to retrieve the textual question from the triplestore (we use Stardog).
+* Retrieve the textual question from the triplestore:
 
 ```
- //Retrieve the uri where the question is exposed
-            String sparql = "PREFIX qa:<http://www.wdaqua.eu/qa#> "
-                    + "SELECT ?questionuri "
-                    + "FROM <" + namedGraph + "> "
-                    + "WHERE {?questionuri a qa:Question}";
-            ResultSet result = selectTripleStore(sparql, endpoint);
-            String uriQuestion = result.next().getResource("questionuri").toString();
-            logger.info("Uri of the question: {}", uriQuestion);
+ QanaryUtils myQanaryUtils = this.getUtils(myQanaryMessage);
+		QanaryQuestion<String> myQanaryQuestion = new QanaryQuestion(myQanaryMessage);
+		String question = myQanaryQuestion.getTextualRepresentation();
 ```
-* Use a simple string matcher to identify the sub-string “real name of” in the textual question (mapped to dbp:alterEgo) and identify the start (l.START) and end (l.END) position of it.
+* Use a simple string matcher to identify the sub-string “real name of” in the textual question (mapped to dbp:alterEgo) and identify the start (START) and end (END) position of it.
 
-* Store this information within the triplestore using a SPARQL INSERT query. The text indexes of the matcher are used as well as the DBpedia property dbp:alterEgo.
+* Store this information within the triplestore using a SPARQL INSERT query. The text index of the matcher is used as well as the DBpedia property dbp:alterEgo.
 
 ```
- for (Spot l : spots) {
                     sparql = "prefix qa: <http://www.wdaqua.eu/qa#> "
                             + "prefix oa: <http://www.w3.org/ns/openannotation/core/> "
                             + "prefix xsd: <http://www.w3.org/2001/XMLSchema#> "
@@ -79,8 +73,8 @@ publi class RealNameRelationIdentifier extends QanaryComponent {
                             + "  ?a oa:hasTarget [ "
                             + "           a    oa:SpecificResource; "
                             + "           oa:hasSource    <" + uriQuestion + ">; "
-                            + "              oa:start \"" + l.START + "\"^^xsd:nonNegativeInteger ; " //
-                            + "              oa:end  \"" + l.END + "\"^^xsd:nonNegativeInteger  " //
+                            + "              oa:start \"" + START + "\"^^xsd:nonNegativeInteger ; " //
+                            + "              oa:end  \"" + END + "\"^^xsd:nonNegativeInteger  " //
                             + "  ] ; "
                             + "     oa:hasBody dbp:alterEgo ;";
                             + "     oa:annotatedBy <http://relationidentifier.com> ; "
@@ -101,6 +95,5 @@ publi class RealNameRelationIdentifier extends QanaryComponent {
 * Iteratively extend the workflow to a complete QA system by adding a SPARQL query generator and SPARQL query executor. Due to the characteristics of the approach not only the mentioned question can be answered, but at least 700 other (based on the DBpedia KB).
 
 * This conclude the integration of a newly developed component into Qanary following easy hassle free integration steps.
-
 
 

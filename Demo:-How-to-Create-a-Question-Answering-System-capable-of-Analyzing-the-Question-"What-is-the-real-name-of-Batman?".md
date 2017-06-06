@@ -16,7 +16,7 @@ mvn archetype:generate \
        -DarchetypeGroupId=eu.wdaqua.qanary.component \
        -DarchetypeArtifactId=qa.qanarycomponent-archetype \
        -DarchetypeVersion=0.1.0 \
-       -DgroupId=eu.wdaqua.qanary.component \
+       -DgroupId=eu.wdaqua.qanary.commons \
        -DartifactId=qa.qanary_component-MyComponent \
        -Dversion=0.0.1 \
        -Dpackage=eu.wdaqua.qanary.realnamerelationidentifier \

@@ -81,12 +81,9 @@ String namedGraph=QanaryMessage.getInGraph().toASCIIString();
 ## Step 2
 Retrieve the information from the named graph that are needed for your computations. For example if you need to retrieve the URI where the question is exposed you can do:
 ```
-String sparql = "PREFIX qa:<http://www.wdaqua.eu/qa#> "
-		+"SELECT ?questionuri "
-		+"FROM <"+namedGraph+"> "
-		+"WHERE {?questionuri a qa:Question}";
-ResultSet result=selectTripleStore(sparql,endpoint);
-String uriQuestion=result.next().getResource("questionuri").toString();
+QanaryUtils myQanaryUtils = this.getUtils(myQanaryMessage);
+QanaryQuestion<String> myQanaryQuestion = new QanaryQuestion(myQanaryMessage);
+String question = myQanaryQuestion.getTextualRepresentation();
 ```
 
 ## Step 3

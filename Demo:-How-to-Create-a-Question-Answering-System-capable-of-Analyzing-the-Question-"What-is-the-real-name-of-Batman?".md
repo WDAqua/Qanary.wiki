@@ -15,7 +15,7 @@ Note: To skip the Docker image creation you can use ``mvn -DskipDockerBuild inst
 mvn archetype:generate \
        -DarchetypeGroupId=eu.wdaqua.qanary.component \
        -DarchetypeArtifactId=qa.qanarycomponent-archetype \
-       -DarchetypeVersion=0.1.0 \
+       -DarchetypeVersion=0.1.1 \
        -DgroupId=eu.wdaqua.qanary.commons \
        -DartifactId=qa.qanary_component-MyComponent \
        -Dversion=0.0.1 \

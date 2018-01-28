@@ -15,10 +15,11 @@ qanary.triplestore=http://admin:admin@localhost:5820/qanary/query
 ```
 
 ## Default Question Answering pipeline configuration: qanary.components
-Providing the users a standard Question Answering pipeline can be configured using this property. E.g., define the components identified by the name FirstComponent and SecondComponent in this precise order will require this configuration:
+Providing the users a standard Question Answering pipeline can be configured using this property. For example, define the components identified by the name `FirstComponent` and `SecondComponent` in this precise order will require the following configuration:
 ```
 qanary.components=FirstComponent,SecondComponent
 ```
+Note: For identifying the correct names of a component, see ["How can I identify the available components in a Qanary system?"](https://github.com/WDAqua/Qanary/wiki/Frequently-Asked-Questions#q-how-can-i-identify-the-available-components-in-a-qanary-system) in the Q&A section.
 
 # Logging Configurations
 ## Logging events of Spring packages

@@ -30,3 +30,13 @@ You can see the effect in the output:
 ```
 Note: Only an executable JAR is created (see folder: `/<componentname>/target`).
 
+
+## Q: How can I identify the available components in a Qanary system?
+
+### A: Look at the component's configuration (mostly `application.properties`) or the Web-based Qanary Pipeline admin interface.
+
+**Option 1:** While running each component provides an identifier to the Qanary system where it is registered (note: make sure it actually has registered itself). It is defined (and can be changed) in the file `application.properties` (see also this [note about configuration](https://github.com/WDAqua/Qanary/wiki/Configuration-Parameters-of-a-Qanary-Pipeline#note)) of each component using the property `spring.application.name` (e.g., here for the [Qanary DBpedia Spotlight NER Component](https://github.com/WDAqua/Qanary/blob/master/qanary_component-NER-DBpedia-Spotlight/src/main/resources/config/application.properties#L2)).
+
+**Option 2:** While starting the Qanary Pipeline a Web-based admin interface is provided at the pipeline's port. For example, while running your Qanary Pipeline on port 8080 at your localhost (see [exemplary configuration](https://github.com/WDAqua/Qanary/blob/master/qanary_pipeline-template/src/main/resources/application.properties#L9)), the admin interface will be available at http://localhost:8080/. The admin interface provides a Web page containing a table representing the registered (hence, available) components and their names. 
+
+**Note:** These component names are required to [define a Qanary Pipeline](https://github.com/WDAqua/Qanary/wiki/Configuration-Parameters-of-a-Qanary-Pipeline#default-question-answering-pipeline-configuration-qanarycomponents).

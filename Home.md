@@ -7,4 +7,5 @@
 
 
 
-(See the navigation Tab on the right)
+(See the navigation tab on the right)
+

@@ -1,4 +1,5 @@
 - [What is Qanary?](https://github.com/WDAqua/Qanary/wiki/What-is-Qanary%3F)
+- [Publications regarding Qanary](https://github.com/WDAqua/Qanary/wiki/Publications-related-to-Qanary-Methodology-and-Framework)
 - [QA pipeline](https://github.com/WDAqua/Qanary/wiki/QA-pipeline)
 - [Annotations available in Qanary](https://github.com/WDAqua/Qanary/wiki/Annotations-available-in-Qanary)
 - [How do I get set up?](https://github.com/WDAqua/Qanary/wiki/How-do-I-get-set-up%3F)

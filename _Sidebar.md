@@ -3,7 +3,7 @@
 - [QA pipeline](https://github.com/WDAqua/Qanary/wiki/QA-pipeline)
 - [Annotations available in Qanary](https://github.com/WDAqua/Qanary/wiki/Annotations-available-in-Qanary)
 - [How do I get set up?](https://github.com/WDAqua/Qanary/wiki/How-do-I-get-set-up%3F)
-- [How to build a trivial QA pipeline?](https://github.com/WDAqua/Qanary/wiki/Qanary-tutorial:-How-to-build-a-trivial-Question-Answering-pipeline)
+- [How to build a trivial QA pipeline (tutorial)?](https://github.com/WDAqua/Qanary/wiki/Qanary-tutorial:-How-to-build-a-trivial-Question-Answering-pipeline)
 - [How do I integrate a new component in Qanary?](https://github.com/WDAqua/Qanary/wiki/How-do-I-integrate-a-new-component-in-Qanary%3F)
 - [How do I define my own Question Answering system?](https://github.com/WDAqua/Qanary/wiki/How-to-define-your-own-Question-Answering-system%3F)
 - [How do I configure the Qanary pipeline implementation?](https://github.com/WDAqua/Qanary/wiki/Configuration-Parameters-of-a-Qanary-Pipeline)

@@ -1,6 +1,6 @@
 This tutorial is the short version of the tutorial we gave at the [ESWC 2018](https://2018.eswc-conferences.org) called ["Build a Question Answering System Overnight"](http://qatutorial.sda.tech) ([original resources](https://github.com/AskNowQA/QA-Tutorial)). 
 
-The following steps are aiming at creating a triplestore based on existing components being capable of creating a simple Question Answering pipeline using the [Qanary framework](https://github.com/WDAqua/Qanary). After this tutorial, you should be enabled to analyze the created data and to extend the Question Answering system for you needs.
+The following steps are aiming at creating a triplestore based on existing components being capable of creating a simple Question Answering pipeline using the [Qanary framework](https://github.com/WDAqua/Qanary). After this tutorial, you should be enabled to analyze the created data and to extend the Question Answering system for your needs.
 
 
 # Requirements
@@ -26,7 +26,7 @@ If everything was going well you need to create a Stardog database called `qanar
 **Testing the Stardog Triplestore:** To check if it's working, now log in to the triplestore. 
 By default Stardog is available at http://localhost:5820, call this URL in your browser.
 You will be asked for a username and password, by default it is set to: `admin` / `admin`
-After the login you should see a database called `qanary`.
+After the login, you should see a database called `qanary`.
 
 
 # Step 2: Preparing the Qanary Framework and Running the Default QA System
@@ -62,7 +62,7 @@ The install goal will compile, test, and package the Qanary framework code and t
 
 ## Step 2.2: Executing the Qanary Template System
 
-Now to start the QA process, first step is the run the main QA pipeline. The dedicated predefined implementaton is named: `qanary_pipeline-template`
+Now to start the QA process, the first step is the run the main QA pipeline. The dedicated predefined implementation is named: `qanary_pipeline-template`
 
 Run the following command to start a default Qanary pipeline within a terminal window (within the `Qanary` folder):
 
@@ -74,7 +74,7 @@ Where `X`, `Y`, and `Z` are referring to the current version of the Qanary pipel
 
 If the server is running, you can check this by calling the Web-based Admin interface of the integrated [Spring Boot Admin](https://github.com/codecentric/spring-boot-admin) Server, by default it is available via http://127.0.0.1:8080/ 
 
-A default Qanary system was started as server so keep this terminal and do not close it.
+A default Qanary system was started as a server so keep this terminal and do not close it.
 
 
 # Step 3: Preparing the Qanary Question Answering Components
@@ -87,7 +87,7 @@ Clone the repository of [Qanary question answering components](https://github.co
 
 30+ question answering components based on the Qanary framework are now available locally.
 
-Due to time restrictions we are just building now the three required components as JAR files for finishing the tutorial (using our Maven `tutorial` profile) and without creating the corresponding Docker containers (due to time restrictions):
+Due to time restrictions, we are just building now the three required components as JAR files for finishing the tutorial (using our Maven `tutorial` profile) and without creating the corresponding Docker containers (due to time restrictions):
 
     mvn install -DskipDockerBuild -P tutorial
 
@@ -108,7 +108,7 @@ Due to time restrictions we are just building now the three required components 
 
 ## Step 3.2: Run the Tutorial Components
 
-We suggest to start the created JAR files in separate terminals.
+We suggest starting the created JAR files in separate terminals.
 
 Terminal 1: Start the JAR of the *Ambiverse NED component*: 
 
@@ -125,7 +125,7 @@ Terminal 3: Start the created component *QueryBuilder* using following the comma
 *Note: Using Java 9+ you might need to add `--add-modules=java.se.ee`, e.g., `java -jar --add-modules=java.se.ee
 qa.qanary_component-QueryBuilder/target/qa.qanary_component-QueryBuilder-X.Y.Z.jar`.*
 
-After some seconds the components registered themself to the Qanary pipeline service we had started previously. To check this go to http://127.0.0.1:8080/ (default configuration) using a browser. You see the Spring Boot Admin Server Web Interface showing all registered components. There should be 3 by now.
+After some seconds the components registered themselves to the Qanary pipeline service we had started previously. To check this go to http://127.0.0.1:8080/ (default configuration) using a browser. You see the Spring Boot Admin Server Web Interface showing all registered components. There should be 3 by now.
 
 *Note: If you changed the port or server of you Qanary system (see Step 2), then you need to set this configuration also for the Qanary components, e.g., via editing the corresponding `application.properties` of each component to be executed.*
 
@@ -152,13 +152,39 @@ Switch to the ***endpoint*** (in your browser). Click on "query" and run the fol
     SELECT * FROM <graphID> WHERE { ?s ?p ?o . }
 
 Now, you see all the information created by the calls to the 3 Qanary components while analyzing the question "Name the municipality of Roberto Clemente Bridge.". 
-While swithing to the last page of the query result set you can see specific information while the earlier ones contain basic vocabulary definitions. 
-Alternatively you can use specific SPARQL queries to retrieve specific information.
+While switching to the last page of the query result set you can see specific information while the earlier ones contain basic vocabulary definitions. 
+Alternatively, you can use specific SPARQL queries to retrieve specific information like the following:
+
+You can see 4 annotations (including time of annotation) are created by 3 components using the following SPARQL query:
+
+    PREFIX oa: <http://www.w3.org/ns/openannotation/core/>
+    SELECT * FROM <graphID> { 
+        ?s oa:annotatedBy ?activeComponentsDuringTheProcessingOfTheQuestion . 
+        ?s oa:annotatedAt ?time . 
+    }
+
+Using the following SPARQL query you can see that this annotation holds the information that `dbpedia:Roberto_Clemente_Bridge` was created by the Ambiverse component and is targeting a `oa:textselector` (which points to the character positions 28-50).
+
+    PREFIX oa: <http://www.w3.org/ns/openannotation/core/>
+    SELECT * FROM <graphID> { 
+        ?s oa:annotatedBy <urn:qanary.NED#https://api.ambiverse.com/v2/entitylinking/analyze> . 
+        ?s ?p ?o
+    }
+
+You retrieved a subgraph holding the created annotations using the following SPARQL query. Now you can explore more ...
+
+    PREFIX oa: <http://www.w3.org/ns/openannotation/core/>
+    SELECT DISTINCT * FROM <graphID> { 
+        ?s oa:annotatedBy <urn:qanary.NED#https://api.ambiverse.com/v2/entitylinking/analyze> . 
+        ?s ?p ?o .
+        ?s oa:hasTarget ?s2 .
+        ?s2 ?p2 ?o2 .
+    }
 
 
 # Conclusions and Next Steps
 
-You have create a simple Question Answering pipeline using existing [Qanary Basis Pipeline](https://github.com/WDAqua/Qanary) and the [Qanary Question Answering components](https://github.com/WDAqua/Qanary-question-answering-components). Simple questions can be answered now. Following you should test further questions, check other components of the [Qanary ecosystem](https://github.com/WDAqua/Qanary-question-answering-components), and [implement you own component](https://github.com/WDAqua/Qanary/wiki/How-do-I-integrate-a-new-component-in-Qanary%3F).
+You have created a simple Question Answering pipeline using existing [Qanary Basis Pipeline](https://github.com/WDAqua/Qanary) and the [Qanary Question Answering components](https://github.com/WDAqua/Qanary-question-answering-components). Simple questions can be answered now. Following you should test further questions, check other components of the [Qanary ecosystem](https://github.com/WDAqua/Qanary-question-answering-components), and [implement you own component](https://github.com/WDAqua/Qanary/wiki/How-do-I-integrate-a-new-component-in-Qanary%3F).
 
 We are happy to answer any of your questions. Please do not hesitate to [contact us](https://github.com/WDAqua/Qanary/wiki/Who-do-I-talk-to%3F).
 

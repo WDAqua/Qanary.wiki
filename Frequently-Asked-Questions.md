@@ -40,3 +40,12 @@ Note: Only an executable JAR is created (see folder: `/<componentname>/target`).
 **Option 2:** While starting the Qanary Pipeline a Web-based admin interface is provided at the pipeline's port. For example, while running your Qanary Pipeline on port 8080 at your localhost (see [exemplary configuration](https://github.com/WDAqua/Qanary/blob/master/qanary_pipeline-template/src/main/resources/application.properties#L9)), the admin interface will be available at http://localhost:8080/. The admin interface provides a Web page containing a table representing the registered (hence, available) components and their names. 
 
 **Note:** These component names are required to [define a Qanary Pipeline](https://github.com/WDAqua/Qanary/wiki/Configuration-Parameters-of-a-Qanary-Pipeline#default-question-answering-pipeline-configuration-qanarycomponents).
+
+
+## Q: Is there a simple UI to configure and run a Qanary system?
+
+### A: A very simple Web UI already contained in the Qanary pipeline template.
+
+See `<yourserver>:<yourport>/startquestionansweringwithtextquestion` to set-up a simple Qanary pipeline using the currently available components.
+
+While using the default configuration, this frontend would be available at http://localhost:8080/startquestionansweringwithtextquestion.

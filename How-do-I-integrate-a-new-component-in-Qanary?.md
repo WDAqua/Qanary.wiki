@@ -1,13 +1,45 @@
-# Create a Component from the Qanary Component Archetype 
+# Create a Qanary Component from the provided Maven Archetype (i.e., a Spring Boot component written in Java)
 
-If you plan to integrate a new component using the Qanary methodology we have created a maven archetype that you can use to generate your project skeleton. First of all, go to the project folder `qanary-component-archetype` and run `mvn install`. This will install the maven archetype `qa.qanarycomponent-archetype` for creating new qanary wrappers in your local maven repository.
+[Qanary](https://github.com/WDAqua/Qanary) is a methodology following the idea of a lean architecture of Question Answering systems and easy reuse of Question Answering services (c.f., see [our publication](https://doi.org/10.1007/978-3-319-34129-3_38) for details). We call these services *Qanary components*. 
 
-Afterwards, in order to create a new wrapper for your Qanary component execute the following command in the project root folder:
+To implement a Qanary component there are just some simple requirements (you might also implement by yourself). However, a complete automated generation of a Qanary component written in Java can be triggered using the [Qanary Maven Archetype](https://github.com/WDAqua/Qanary/tree/master/qanary_component-archetype) in the project folder `qanary_component-archetype/`.
+
+If you plan to implement a new Java component using the Qanary methodology, then you might use the provided Maven archetype (a [Apache Maven archetype](https://maven.apache.org/guides/introduction/introduction-to-archetypes.html) generates a project skeleton) using the following steps:
+
+## Steps 
+
+### Step 1
+
+Go to the project folder `Qanary` and run:
+```
+mvn install
+``` 
+This will install the Qanary core components including the Maven archetype `qa.qanarycomponent-archetype` for creating new qanary wrappers in your local Maven repository. You will get an output similar to this:
+```
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] qanary-component-archetype 1.0.0 ................... SUCCESS [  0.728 s]
+[INFO] qa.commons 2.0.1 ................................... SUCCESS [  1.967 s]
+[INFO] qa.pipeline 2.1.1 .................................. SUCCESS [  2.447 s]
+[INFO] qa.component 2.0.0 ................................. SUCCESS [  0.273 s]
+[INFO] qald.evaluator 0.1.0 ............................... SUCCESS [  1.403 s]
+[INFO] mvn.reactor 0.1.1-SNAPSHOT ......................... SUCCESS [  0.028 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+```
+It is **important** to recognize the version of `qanary-component-archetype`. Here it is `1.0.0`. We need this version later.
+
+
+### Step 2
+
+In order to create a new wrapper for your Qanary component execute the following command in the project root folder:
 ```
 mvn archetype:generate \
        -DarchetypeGroupId=eu.wdaqua.qanary.component \
        -DarchetypeArtifactId=qa.qanarycomponent-archetype \
-       -DarchetypeVersion=0.1.1 \
+       -DarchetypeVersion=<current-archetype-version> \
        -DgroupId=eu.wdaqua.qanary.component \
        -DartifactId=<your-project-name> \
        -Dversion=<your-project-version> \
@@ -15,81 +47,87 @@ mvn archetype:generate \
        -Dclassname=<your-component-name> \
        -DinteractiveMode=false
 ```
+Instead of `current-archetype-version` insert the current version of the archetype (as mentioned earlier).
 
-For example, the following command will generate a project with name `qanary_component-MyComponent`:
+
+#### Example
+
+The following command will generate a project in the folder `qanary_component-mycomponent` which is a class `MyComponent` in the package `eu.wdaqua.qanary.mypackage` that uses the Qanary Maven archetype as defined in version 1.0.0:
 ```
 mvn archetype:generate \
        -DarchetypeGroupId=eu.wdaqua.qanary.component \
        -DarchetypeArtifactId=qa.qanarycomponent-archetype \
-       -DarchetypeVersion=0.1.1 \
+       -DarchetypeVersion=1.0.0 \
        -DgroupId=eu.wdaqua.qanary.component \
-       -DartifactId=qa.qanary_component-MyComponent \
-       -Dversion=0.0.1 \
+       -DartifactId=qanary_component-mycomponent \
+       -Dversion=0.1.0 \
        -Dpackage=eu.wdaqua.qanary.mypackage \
        -Dclassname=MyComponent \
        -DinteractiveMode=false
 ```
 
-_Note: While receiving the message `(...) org.apache.maven.archetype.exception.InvalidPackaging: Unable to add module to the current project as it is not of packaging type 'pom'` you might not have switched to the project folder._
+**Notes**
+ * The value of `artifactId` needs to be written in lower case. See [Maven Naming Conventions](https://maven.apache.org/guides/mini/guide-naming-conventions.html) for details.
+ * While receiving the message `(...) org.apache.maven.archetype.exception.InvalidPackaging: Unable to add module to the current project as it is not of packaging type 'pom'` you might not have switched to the project folder.
 
 The example will create the following structure:
 ```
 .
-├── docker
-|   └── Dockerfile
-├── src
-|   ├── main
-|       ├── java
-|           └── eu.wdaqua.qanary.mypackage
-|               ├── Application.java
-|               └── MyComponent.java
-|       └── resources
-|           ├── config
-|               └── application.properties
-|           └── templates
-|               └── description.html
-|   └── test
-|       └── eu.wdaqua.qanary.test
-|       └── TestQanaryServiceController.java
-└── pom.xml
+|-- Dockerfile
+|-- pom.xml
+`-- src
+    |-- main
+    |   |-- java
+    |   |   `-- eu
+    |   |       `-- wdaqua
+    |   |           `-- qanary
+    |   |               `-- mypackage
+    |   |                   |-- Application.java
+    |   |                   `-- MyComponent.java
+    |   `-- resources
+    |       |-- banner.txt
+    |       |-- config
+    |       |   `-- application.properties
+    |       `-- templates
+    |           `-- description.html
+    `-- test
+        `-- java
+            `-- eu
+                `-- wdaqua
+                    `-- qanary
+                        `-- mypackage
+                            `-- TestQanaryServiceController.java
 ```
 
-This code out of the box will give you a web-service, with a RESTful interface aligned to the Qanary methodology, that automatically registers at the pipeline component so that everyone can see and use it. Follow the instructions inside the code and configuration files. 
+This code out of the box will give you a Qanary component (i.e., Web service) with a RESTful interface aligned to the Qanary methodology. While being executed it automatically registers itself at the [Qanary pipeline component](https://github.com/WDAqua/Qanary/tree/master/qanary_pipeline-template), so that your Question Answering system access it automatically. 
+
+Follow the instructions inside the code and configuration files. 
 
 
-# Configuration
+### Step 3
 
-The general configuration file for this component is `application.properties`. Important variables are the following:
+Configure your new Qanary component.
+Implement your intended functionality within the create Qanary component.
+Build the Qanary component using `mvn clean install` inside of the create folder. 
 
-- `server.port`, defining at what port the web-service starts
-- `spring.application.name`, defining the recognizable name of your component that will be seen in the Qanary pipeline component
-- `spring.boot.admin.url`, defines where the web-service tries to register itself to a Qanary pipeline component, 
- - e.g., while having started a Qanary pipeline locally from the provided implementation you can define `spring.boot.admin.url=http://localhost:8080`
+#### Configuration
 
-You have to change the variables accordingly. You can look at any other component that was already implemented. A good choice is to take a component that has the same or similar functionality. A NED component is for example [AGDISTIS component](https://github.com/WDAqua/Qanary/blob/master/qanary_component-AGDISTIS-NED/src/main/java/eu/wdaqua/qanary/agdistis/Agdistis.java). 
+The general configuration file for any component is `application.properties`. Important variables are the following:
 
-# Methodology
+ * `server.port`, defining at what port the web-service starts
+ * `spring.application.name`, defining the recognizable name of your component that will be seen in the Qanary pipeline component
+ * `spring.boot.admin.url`, defines where the web-service tries to register itself to a Qanary pipeline component, 
+   * e.g., while having started a Qanary pipeline locally from the provided implementation you can define `spring.boot.admin.url=http://localhost:8080`
 
-Each component is following a 4 step methodology.
+You have to change the variables accordingly. You can look at any other component that was already implemented -- however, a good example would be this [very simple exemplary component](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-QB-SimpleRealNameOfSuperHero). A good choice is to take a component that has the same or similar functionality as you plan for your component. 
 
-## Step 1
-Retrieve the information of the endpoint and the named graph. This is simple as:
-```
-String endpoint=QanaryMessage.getEndpoint().toASCIIString();
-String namedGraph=QanaryMessage.getInGraph().toASCIIString();
-```
-## Step 2
-Retrieve the information from the named graph that are needed for your computations. For example if you need to retrieve the URI where the question is exposed you can do:
-```
-QanaryUtils myQanaryUtils = this.getUtils(myQanaryMessage);
-QanaryQuestion<String> myQanaryQuestion = new QanaryQuestion(myQanaryMessage);
-String question = myQanaryQuestion.getTextualRepresentation();
-```
 
-## Step 3
-Execute the actual computations.<br>
+#### Implementation Methodology
 
-## Step 4
-Push the computed information back to the triplestore using an appropriate annotation.
+See the [helping notes inside of the created Qanary component](https://github.com/WDAqua/Qanary/blob/master/qanary_component-archetype/src/main/resources/archetype-resources/src/main/java/__classname__.java#L39) to get a better impression of how to implement your intended functionality.
 
-That's it.  
+
+***
+
+For implementing a [Qanary component using Python](https://github.com/WDAqua/Qanary/wiki/How-to-Implement-a-Qanary-Component-using-Python) see this [tutorial](https://github.com/WDAqua/Qanary/wiki/How-to-Implement-a-Qanary-Component-using-Python).
+

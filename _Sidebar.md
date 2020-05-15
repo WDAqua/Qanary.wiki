@@ -14,4 +14,5 @@
      - [Qanary Components (R1)](https://github.com/WDAqua/Qanary/wiki/Qanary-Components-(R1))
      - [Entity Linking Benchmark for QA (R2)](https://github.com/WDAqua/Qanary/wiki/Entity-Linking-Benchmark-for-QA-(R2))
      - [Demo: How to Create a Question Answering System capable of Analyzing the Question "What is the real name of Batman?"](https://github.com/WDAqua/Qanary/wiki/Demo:-How-to-Create-a-Question-Answering-System-capable-of-Analyzing-the-Question-%22What-is-the-real-name-of-Batman%3F%22)
+- [How do I create a new Qanary component?](https://github.com/WDAqua/Qanary/wiki/How-do-I-create-a-new-Qanary-component%3F)
 - [Who do I talk to?](https://github.com/WDAqua/Qanary/wiki/Who-do-I-talk-to%3F)

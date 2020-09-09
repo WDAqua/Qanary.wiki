@@ -19,17 +19,18 @@ This will install the Qanary core components including the Maven archetype `qa.q
 [INFO] ------------------------------------------------------------------------
 [INFO] Reactor Summary:
 [INFO] 
-[INFO] qanary-component-archetype 1.0.0 ................... SUCCESS [  0.728 s]
-[INFO] qa.commons 2.0.1 ................................... SUCCESS [  1.967 s]
-[INFO] qa.pipeline 2.1.1 .................................. SUCCESS [  2.447 s]
-[INFO] qa.component 2.0.0 ................................. SUCCESS [  0.273 s]
-[INFO] qald.evaluator 0.1.0 ............................... SUCCESS [  1.403 s]
-[INFO] mvn.reactor 0.1.1-SNAPSHOT ......................... SUCCESS [  0.028 s]
+[INFO] qanary-component-archetype 1.1.0 ................... SUCCESS [  1.026 s]
+[INFO] qa.commons 2.0.3 ................................... SUCCESS [  2.083 s]
+[INFO] qa.pipeline 2.1.4 .................................. SUCCESS [  2.447 s]
+[INFO] qa.component 2.0.0 ................................. SUCCESS [  0.251 s]
+[INFO] qald.evaluator 0.1.0 ............................... SUCCESS [  1.369 s]
+[INFO] mvn.reactor 0.1.1-SNAPSHOT ......................... SUCCESS [  0.096 s]
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
+
 ```
-It is **important** to recognize the version of `qanary-component-archetype`. Here it is `1.0.0`. We need this version later.
+It is **important** to recognize the version of `qanary-component-archetype`. Here it is `1.1.0`. We need this version later.
 
 
 ### Step 2

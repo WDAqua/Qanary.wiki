@@ -35,7 +35,7 @@ It is **important** to recognize the version of `qanary-component-archetype`. He
 
 ### Step 2
 
-In order to create a new wrapper for your Qanary component execute the following command in the project root folder:
+In order to create a new wrapper for your Qanary component execute the following command in your own project folder:
 ```
 mvn archetype:generate \
        -DarchetypeGroupId=eu.wdaqua.qanary.component \

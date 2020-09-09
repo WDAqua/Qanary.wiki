@@ -4,8 +4,9 @@
 - [Annotations available in Qanary](https://github.com/WDAqua/Qanary/wiki/Annotations-available-in-Qanary)
 - [How do I get set up?](https://github.com/WDAqua/Qanary/wiki/How-do-I-get-set-up%3F)
 - [How to build a trivial QA pipeline (tutorial)?](https://github.com/WDAqua/Qanary/wiki/Qanary-tutorial:-How-to-build-a-trivial-Question-Answering-pipeline)
-- [How to implement a new Qanary component using Java?](https://github.com/WDAqua/Qanary/wiki/How-do-I-implement-a-new-Qanary-component-using-Java%3F)
-- [How to Implement a new Qanary component using Python?](https://github.com/WDAqua/Qanary/wiki/How-to-Implement-a-Qanary-Component-using-Python)
+- How to implement a new Qanary component ...
+   <BR>... [using Java?](https://github.com/WDAqua/Qanary/wiki/How-do-I-implement-a-new-Qanary-component-using-Java%3F)
+   <BR>... [using Python?](https://github.com/WDAqua/Qanary/wiki/How-to-Implement-a-Qanary-Component-using-Python)
 - [How do I define my own Question Answering system?](https://github.com/WDAqua/Qanary/wiki/How-to-define-your-own-Question-Answering-system%3F)
 - [How do I configure the Qanary pipeline implementation?](https://github.com/WDAqua/Qanary/wiki/Configuration-Parameters-of-a-Qanary-Pipeline)
 - [FAQ for Developers](https://github.com/WDAqua/Qanary/wiki/Frequently-Asked-Questions)

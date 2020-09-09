@@ -58,7 +58,7 @@ The following command will generate a project in the folder `qanary_component-my
 mvn archetype:generate \
        -DarchetypeGroupId=eu.wdaqua.qanary.component \
        -DarchetypeArtifactId=qa.qanarycomponent-archetype \
-       -DarchetypeVersion=1.0.0 \
+       -DarchetypeVersion=1.1.0 \
        -DgroupId=eu.wdaqua.qanary.component \
        -DartifactId=qanary_component-mycomponent \
        -Dversion=0.1.0 \

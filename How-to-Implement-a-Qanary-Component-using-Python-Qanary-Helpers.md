@@ -21,10 +21,11 @@ Create a basic component file structure:
 
 **b)** Create config file `app.conf` and specify the configuration parameters.
 
-```
+```ini
 [ServiceConfiguration]
 # the URL of the Spring Boot Admin server endpoint (e.g., http://localhost:8080)
-springbootadminserverurl = http://localhost:8080/ # if you want to use our free Qanary admin server, use http://webengineering.ins.hs-anhalt.de:43740
+# if you want to use our free Qanary admin server, use http://webengineering.ins.hs-anhalt.de:43740
+springbootadminserverurl = http://localhost:8080/ 
 # Spring Boot Admin server credentials (by default: admin, admin)
 springbootadminserveruser = admin
 springbootadminserverpassword = admin
@@ -41,7 +42,7 @@ serviceversion = 0.1.0
 ```
 
 **c)** Create a file with the component's implementation `my_component.py` (pay attention to the TODO comments):
-```
+```python
 from flask import Blueprint, jsonify, request
 from qanary_helpers.configuration import Configuration
 from qanary_helpers.qanary_queries import get_text_question_in_graph, insert_into_triplestore
@@ -109,14 +110,14 @@ def qanary_service():
 
 @my_component.route("/", methods=['GET']) # TODO: change my_component in the decorator if you have changed the blueprint's name
 def index():
-    """an example GET endpoint returning "hello world (String)"""
+    """an example GET endpoint returning 'hello world' (String)"""
 
     logging.info("host_url: %s" % (request.host_url,))
     return "Hi! \n This is My Component."
 ```
 
-**d)** Create a file for the webservice implementation `app.py` (pay attention to the TODO comments):
-```
+**d)** Create a file for the Web service implementation `app.py` (pay attention to the TODO comments):
+```python
 import logging
 import argparse
 from flask import Flask, render_template

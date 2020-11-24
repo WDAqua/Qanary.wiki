@@ -119,6 +119,8 @@ def index():
 **d)** Create a file for the Web service implementation `app.py` (pay attention to the TODO comments):
 ```python
 import logging
+import sys
+import signal
 import argparse
 from flask import Flask, render_template
 from datetime import datetime
@@ -209,6 +211,14 @@ if __name__ == "__main__":
         myRegistration
     )
     registratorThread.start()
+
+    def handler(*args):
+        logging.info('CTRL-C pressed, Stopping Registration Thread...')
+        registratorThread.quit_flag = True
+        registratorThread.join()
+        sys.exit(0)
+
+    signal.signal(signal.SIGINT, handler)
 
     # start the web service
     app.run(debug=True, port=configuration.serviceport)

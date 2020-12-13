@@ -49,3 +49,24 @@ Note: Only an executable JAR is created (see folder: `/<componentname>/target`).
 See `<yourserver>:<yourport>/startquestionansweringwithtextquestion` to set-up a simple Qanary pipeline using the currently available components.
 
 While using the default configuration, this frontend would be available at http://localhost:8080/startquestionansweringwithtextquestion.
+
+
+## Q: Why does the simple test frontend (locally available at http://localhost:8080/startquestionansweringwithtextquestion) not allow queries to the Qanary triplestore? 
+
+When using the tab `find computed query` the request returns `Unauthorized (#401)`. The same happens for all tabs using the Qanary triplestore endpoint.
+
+### A: Querying the Qanary triplestore requires custom headers.
+
+For more details see the tutorial [[Setting-custom-headers-in-YASGUI-tabs]].
+
+
+## Q: An answer query was stored in the Qanary triplestore. Why can't I add it to a new Yasgui tab in the simple test frontend (locally available at http://localhost:8080/startquestionansweringwithtextquestion)?
+
+Your Qanary process computed an answer query that was stored in the Qanary triplestore. However, while using the button `Add the computed SPARQL query of your Question Answering process as a new SPARQL query tab`
+the created query does not appear (automatically) in one of the Yasgui tabs.
+
+### A: This is likely caused by the Web browser prohibiting access to a non-HTTPS connection.
+
+To make sure this is not a problem with the frontend implementation please test the functionality in a different Web browser. 
+
+If the problem only exists in Firefox, then the tutorial [[Accessing-non-HTTPS-connections-with-Firefox]] might provide a solution.

@@ -83,7 +83,7 @@ version: "3.5"
     example-component:
       image: example-component:latest
       environment:
-        - "SPRING_BOOT_ADMIN_SERVER_URL=http://example.pipeline.com:8000"
+        - "SPRING_BOOT_ADMIN_CLIENT_URL=http://example.pipeline.com:8000"
         - "SERVER_PORT=5000"
       ports:
         - "5000:5000"

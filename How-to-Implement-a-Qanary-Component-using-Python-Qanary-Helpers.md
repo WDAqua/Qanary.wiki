@@ -25,20 +25,21 @@ Create a basic component file structure:
 [ServiceConfiguration]
 # the URL of the Spring Boot Admin server endpoint (e.g., http://localhost:8080)
 # if you want to use our free Qanary admin server, use http://webengineering.ins.hs-anhalt.de:43740
-springbootadminserverurl = http://localhost:8080/ 
 # Spring Boot Admin server credentials (by default: admin, admin)
 springbootadminserveruser = admin
 springbootadminserverpassword = admin
 # the name of your service (e.g., my service)
 servicename = my_component
 # the port (integer) of your service (e.g., 5000)
-serviceport = 1130
 # the host of your service (e.g., http://127.0.0.1)
 servicehost = http://127.0.0.1
 # a description of your service functionality 
 servicedescription = My component description
 # version of component
 serviceversion = 0.1.0
+# deprecated
+springbootadminserverurl = deprecated
+serviceport = deprecated
 ```
 
 **c)** Create a file with the component's implementation `my_component.py` (pay attention to the TODO comments):
@@ -169,15 +170,17 @@ if __name__ == "__main__":
                            help='overwrite the default configfile "%s"' % (configfile))
     configfile = argparser.parse_args().configfile
     configuration = Configuration(configfile, [
-        'springbootadminserverurl',
         'springbootadminserveruser',
         'springbootadminserverpassword',
         'servicehost',
-        'serviceport',
         'servicename',
         'servicedescription',
         'serviceversion'
     ])
+
+    # read environment variables
+    configuration.springbootadminserverurl = os.environ['SPRING_BOOT_ADMIN_URL']
+    configuration.serviceport = os.environ['SERVER_PORT']
 
     try:
         configuration.serviceport = int(configuration.serviceport)  # ensure an int value for the server port

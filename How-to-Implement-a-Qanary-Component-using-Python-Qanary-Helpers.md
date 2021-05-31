@@ -15,71 +15,39 @@ pip install qanary-helpers
 
 ## Step 2: Create the required files
 
-Create a basic component file structure:
+For the "Hello world example" create a file named `component.py` in your working directory. Then, fill the file with the
+following code (pay attention to the `TODO` comments):
 
-**a)** Create a directory for your component `my_component` and change your working directory to it.
-
-**b)** Create config file `app.conf` and specify the configuration parameters.
-
-```ini
-[ServiceConfiguration]
-# the URL of the Spring Boot Admin server endpoint (e.g., http://localhost:8080)
-# if you want to use our free Qanary admin server, use http://webengineering.ins.hs-anhalt.de:43740
-# Spring Boot Admin server credentials (by default: admin, admin)
-springbootadminserveruser = admin
-springbootadminserverpassword = admin
-# the name of your service (e.g., my service)
-servicename = my_component
-# the port (integer) of your service (e.g., 5000)
-# the host of your service (e.g., http://127.0.0.1)
-servicehost = http://127.0.0.1
-# a description of your service functionality 
-servicedescription = My component description
-# version of component
-serviceversion = 0.1.0
-# deprecated
-springbootadminserverurl = deprecated
-serviceport = deprecated
-```
-
-**c)** Create a file with the component's implementation `my_component.py` (pay attention to the TODO comments):
 ```python
-from flask import Blueprint, jsonify, request
-from qanary_helpers.configuration import Configuration
-from qanary_helpers.qanary_queries import get_text_question_in_graph, insert_into_triplestore
-import requests
-import json
-import logging
+import os
+from datetime import datetime
+from flask import Flask, request, jsonify
+from qanary_helpers.registration import Registration
+from qanary_helpers.registrator import Registrator
+from qanary_helpers.qanary_queries import insert_into_triplestore, get_text_question_in_graph
 
-logging.basicConfig(format='%(asctime)s - %(message)s', level=logging.INFO)
-my_component = Blueprint('my_component', __name__, template_folder='templates') # TODO: give a name to your blueprint
-configfile = "app.conf"
+# TODO: may be changed to other config type (e.g. parsing a json file)
+SPRING_BOOT_ADMIN_URL = os.environ['SPRING_BOOT_ADMIN_URL']    
+SPRING_BOOT_ADMIN_USERNAME = os.environ['SPRING_BOOT_ADMIN_USERNAME']
+SPRING_BOOT_ADMIN_PASSWORD = os.environ['SPRING_BOOT_ADMIN_PASSWORD']
+SERVICE_HOST = os.environ['SERVICE_HOST']
+SERVICE_PORT = os.environ['SERVICE_PORT']
+SERVICE_NAME_COMPONENT = os.environ['SERVICE_NAME_COMPONENT']
+SERVICE_DESCRIPTION_COMPONENT = os.environ['SERVICE_DESCRIPTION_COMPONENT']
+URL_COMPONENT = f"http://{SERVICE_HOST}:{SERVICE_PORT}"
 
-configuration = Configuration(configfile, [
-    'servicename',
-    'serviceversion'
-])
+app = Flask(__name__)
 
-@my_component.route("/annotatequestion", methods=['POST']) # TODO: change my_component in the decorator if you have changed the blueprint's name
+
+@app.route("/annotatequestion", methods=["POST"])
 def qanary_service():
-    """providing this POST endpoint is required for any Qanary service"""
+    triplestore_endpoint_url = request.json["values"]["urn:qanary#endpoint"]
+    triplestore_ingraph_uuid = request.json["values"]["urn:qanary#inGraph"]
+    
+    question_text = get_text_question_in_graph(triplestore_endpoint_url, triplestore_ingraph_uuid)
 
-    # this is the endpoint of the Qanary triplestore, where any information about the currenty user input is stored
-    triplestore_endpoint = request.json["values"]["urn:qanary#endpoint"] 
-    # the name of the graph in the Qanary triplestore where you should retrieve information via SELECT queries
-    triplestore_ingraph = request.json["values"]["urn:qanary#inGraph"]
-    # the name of the graph in the Qanary triplestore where you should insert information via INSERT/UPDATE queries
-    triplestore_outgraph = request.json["values"]["urn:qanary#outGraph"]
-
-    logging.info(
-        "endpoint: %s, inGraph: %s, outGraph: %s" % (triplestore_endpoint, triplestore_ingraph, triplestore_outgraph))
-
-    text = get_text_question_in_graph(triplestore_endpoint=triplestore_endpoint, graph=triplestore_ingraph)[0]['text']
-
-    logging.info(f'Question Text: {text}')
-
-    # TODO: implement your logic here
-    # TODO: you don't have to put all implementation in this method. You can split your implementation into separate modules and call them from this method
+    # Start TODO: configure your business logic here and adjust the sparql query
+    result = "Hello World"
 
     SPARQLquery = """
                     PREFIX qa: <http://www.wdaqua.eu/qa#>
@@ -87,8 +55,8 @@ def qanary_service():
                     PREFIX dbo: <http://dbpedia.org/ontology/>
                     INSERT {{
                     GRAPH <{uuid}> {{
-                        # TODO: implement your annotation here
-                        ?a oa:annotatedBy <urn:qanary:{app_name}> .
+                        ?a oa:annotationText "{annotation_text}" .
+                        ?a oa:annotatedBy <urn:qanary:{component}> .
                         ?a oa:annotatedAt ?time .
                         }}
                     }}
@@ -97,141 +65,61 @@ def qanary_service():
                         BIND (now() as ?time) 
                     }}
                 """.format(
-        uuid=triplestore_ingraph,
-        app_name="{0}:{1}:Python".format(configuration.servicename, configuration.serviceversion)
-    )  # building SPARQL query
+                    uuid=triplestore_ingraph_uuid,
+                    component=SERVICE_NAME_COMPONENT.replace(" ", "-"),
+                    annotation_text=result)
 
-    logging.info(f'SPARQL: {SPARQLquery}')
-
-    insert_into_triplestore(triplestore_endpoint, triplestore_ingraph,
+    insert_into_triplestore(triplestore_endpoint_url,
                             SPARQLquery)  # inserting new data to the triplestore
+    # End TODO
 
     return jsonify(request.get_json())
 
 
-@my_component.route("/", methods=['GET']) # TODO: change my_component in the decorator if you have changed the blueprint's name
-def index():
-    """an example GET endpoint returning 'hello world' (String)"""
-
-    logging.info("host_url: %s" % (request.host_url,))
-    return "Hi! \n This is My Component."
-```
-
-**d)** Create a file for the Web service implementation `app.py` (pay attention to the TODO comments):
-```python
-import logging
-import sys
-import signal
-import argparse
-from flask import Flask, render_template
-from datetime import datetime
-
-from qanary_helpers.configuration import Configuration
-from qanary_helpers.registration import Registration
-from qanary_helpers.registrator import Registrator
-from my_component import my_component # TODO: change it whenever you change the name of the previous file
-
-# default config file (use -c parameter on command line specify a custom config file)
-configfile = "app.conf"
-
-# endpoint for Web page containing information about the service
-aboutendpoint = "/about"
-
-# endpoint for health information of the service required for Spring Boot Admin server callback
-healthendpoint = "/health"
-
-# initialize Flask app and add the externalized service information
-app = Flask(__name__)
-app.register_blueprint(my_component)
-
-# holds the configuration
-configuration = None
-
-
-@app.route(healthendpoint, methods=['GET'])
+@app.route("/health", methods=["GET"])
 def health():
-    """required health endpoint for callback of Spring Boot Admin server"""
     return "alive"
 
 
-@app.route(aboutendpoint)
-def about():
-    """optional endpoint for serving a web page with information about the web service"""
-    return render_template("about.html", configuration=configuration)
-
-
 if __name__ == "__main__":
-    logging.basicConfig(format='%(asctime)s - %(message)s', level=logging.INFO)
-
-    # allow configuration of the configfile via command line parameters
-    argparser = argparse.ArgumentParser(
-        description='You might provide a configuration file, otherwise "%s" is used.' % (configfile))
-    argparser.add_argument('-c', '--configfile', action='store', dest='configfile', default=configfile,
-                           help='overwrite the default configfile "%s"' % (configfile))
-    configfile = argparser.parse_args().configfile
-    configuration = Configuration(configfile, [
-        'springbootadminserveruser',
-        'springbootadminserverpassword',
-        'servicehost',
-        'servicename',
-        'servicedescription',
-        'serviceversion'
-    ])
-
-    # read environment variables
-    configuration.springbootadminserverurl = os.environ['SPRING_BOOT_ADMIN_URL']
-    configuration.serviceport = os.environ['SERVER_PORT']
-
-    try:
-        configuration.serviceport = int(configuration.serviceport)  # ensure an int value for the server port
-    except Exception as e:
-        logging.error(
-            "in configfile '%s': serviceport '%s' is not valid (%s)" % (configfile, configuration.serviceport, e))
-
-    # define metadata that will be shown in the Spring Boot Admin server UI
     metadata = {
         "start": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "description": configuration.servicedescription,
-        "about": "%s:%d%s" % (configuration.servicehost, configuration.serviceport, aboutendpoint),
+        "description": SERVICE_DESCRIPTION_COMPONENT,
         "written in": "Python"
     }
 
-    # initialize the registation object, to be send to the Spring Boot Admin server
-    myRegistration = Registration(
-        name=configuration.servicename,
-        # TODO: if you are running with ngrok, change configuraiton.serviceport to 80
-        serviceUrl="%s:%d" % (configuration.servicehost, configuration.serviceport), 
-        # TODO: if you are running with ngrok, change configuraiton.serviceport to 80
-        healthUrl="%s:%d%s" % (configuration.servicehost, configuration.serviceport, healthendpoint), 
+    registration = Registration(
+        name=SERVICE_NAME_COMPONENT,
+        serviceUrl=f"{URL_COMPONENT}",
+        healthUrl=f"{URL_COMPONENT}/health",
         metadata=metadata
     )
 
-    # start a thread that will contact iteratively the Spring Boot Admin server
-    registratorThread = Registrator(
-        configuration.springbootadminserverurl,
-        configuration.springbootadminserveruser,
-        configuration.springbootadminserverpassword,
-        myRegistration
-    )
-    registratorThread.start()
+    reg_thread = Registrator(SPRING_BOOT_ADMIN_URL, SPRING_BOOT_ADMIN_USERNAME,
+                            SPRING_BOOT_ADMIN_PASSWORD, registration)
+    reg_thread.setDaemon(True)
+    reg_thread.start()
 
-    def handler(*args):
-        logging.info('CTRL-C pressed, Stopping Registration Thread...')
-        registratorThread.quit_flag = True
-        registratorThread.join()
-        sys.exit(0)
-
-    signal.signal(signal.SIGINT, handler)
-
-    # start the web service
-    app.run(debug=True, port=configuration.serviceport)
+    app.run(host='0.0.0.0', port=SERVICE_PORT, debug=True)
 ```
+
+As you may see, several environment variables has to be set before the script execution:
+* `SPRING_BOOT_ADMIN_URL` -- URL of the Qanary pipeline (see Step 1 and Step 2 of the [tutorial](https://github.com/WDAqua/Qanary/wiki/Qanary-tutorial:-How-to-build-a-trivial-Question-Answering-pipeline))
+* `SPRING_BOOT_ADMIN_USERNAME` -- the admin username of the Qanary pipeline
+* `SPRING_BOOT_ADMIN_PASSWORD` -- the admin password of the Qanary pipeline
+* `SERVICE_HOST` -- the host of your component without protocol prefix (e.g. `http://`). It has to be visible to the Qanary pipeline
+* `SERVICE_PORT` -- the port of your component (has to be visible to the Qanary pipeline)
+* `SERVICE_NAME_COMPONENT` -- the name of your component
+* `SERVICE_DESCRIPTION_COMPONENT` -- the description of your component
+
+You may also change the configuration via environment variables to any configuration that you want (e.g. via a `json` file).
+
 
 ## Step 3: Run the application
 
-Run the application file `app.py` via `python app.py` and go to the admin panel (e.g., http://webengineering.ins.hs-anhalt.de:43740/#/applications) to see your component's status.
-
-
+To run the component, simply execute `python component.py` in your terminal. 
+If the component registration was successful, a corresponding message will appear in the output.
+Go to the admin panel of the Qanary Pipeline (e.g., http://webengineering.ins.hs-anhalt.de:43740/#/applications) to see your component's status.
 
 ## Examples
 

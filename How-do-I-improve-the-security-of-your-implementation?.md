@@ -3,10 +3,10 @@ more secure.
 
 ## Enable SSL Support
 
-The Qanary pipeline template (ref) and components (ref) can be started with SSL support.
+The [Qanary pipeline template](https://github.com/WDAqua/Qanary/tree/master/qanary_pipeline-template) and [Qanary components](https://github.com/WDAqua/Qanary-question-answering-components) can be started with SSL support.
 The required configurations are described below.
 
-### Java Components (Spring Boot)
+### Java Components and Pipeline (Spring Boot) 
 
 The necessary properties have to be set in the `application.properties` file or passed
 with the `-D`-switch:
@@ -38,13 +38,12 @@ Example:
 
 ### Python Components
 
-To enable SSL support for the currently implemented Python components (see eat Dockerfile for an example)
+To enable SSL support for the currently implemented Python components (like [Expected Answer Type classification component](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-Python-QC-EAT-classifier))
 the following environment variables need to be set:
 
 * `SERVER_SSL_CERTIFICATE` - path to the certificate file (.cert)
 * `SERVER_SSL_KEY` - path to the key file (.key)
 * `SERVICE_HOST` - https host address of the component
-
 
 Use a volume to keep the certificate private:
 `-v /home/user/local_certificate/:/certificate/`

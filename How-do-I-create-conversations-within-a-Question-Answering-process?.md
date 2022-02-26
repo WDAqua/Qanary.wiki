@@ -6,7 +6,15 @@ Question Answering (QA) is at the core of information gathering by users. A good
 * a user would like to know more details relating to the previous questions/answer
 * the system would like to ask for feedback
 
+### Example:
+
+* Let's assume the first user question was: "Where was Angela Merkel born?"
+* Then a followed second question makes sense only in the context of the first question: "Was she a politician?"
+
+Hence, a Question Answering system needs to know the first question to answer the second question.
+
 ## Qanary solution for establishing dialogues
+
 
 In Qanary methodology, each question is processed while storing the information of the QA components (i.e., processing steps) in a specific graph of the Qanary triplestore. Hence, each part of the conversation (i.e., the input of the user) can be identified using a graph ID (i.e., a URI). Therefore, it is sufficient to know the previous graph (e.g., graph `urn:graph:1`) while processing the user's input in a second input (e.g., graph `urn:graph:2`). Consequently, it is required to identify the previous graph. In the [reference implementation of the Qanary methodology](https://github.com/WDAqua/Qanary), this is expressed in graph `urn:graph:2` using the following pattern:
 

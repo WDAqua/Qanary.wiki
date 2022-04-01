@@ -1,5 +1,7 @@
 # tl;dr
 
+TODO: update this (it doesn't really make sense)
+;
 Running a Qanary component in a Docker container requires some changes to its configuration.
 In a nutshell, the configuration needs to be stored in corresponding files.
 Additionally, you have to take of the uses endpoints to ensure communications from within and into the Docker container.
@@ -31,6 +33,7 @@ There are two core attributes which should be configured:
 
 - `spring.boot.admin.client.url`: the Qanary pipeline endpoint that the Qanary component connects to
 - `server.port`: the port on which the Qanary component will be available inside the Docker container
+- `spring.boot.admin.client.instance.service-base-url`: the address that is used to register the component at the pipeline
 
 To override the default values set in `application.properties` the use of environment variables is encouraged.
 

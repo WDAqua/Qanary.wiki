@@ -25,7 +25,10 @@ ADD target/${JAR_FILE} /qanary-service.jar
 ENTRYPOINT ["java", "-jar", "/qanary-service.jar"]
 ```
 
-By default, building the Maven project will also create a Docker image for the component. When building the image manually with the given Dockerfile (c.f. [Dockerfile documentation](https://docs.docker.com/engine/reference/builder/)) you will have to pass the location of the `.jar` file as build parameter.
+By default, building the Maven project will also create a Docker image for the component. 
+When building the image manually with the given Dockerfile 
+(c.f. [Dockerfile documentation](https://docs.docker.com/engine/reference/builder/)) 
+you will have to pass the location of the `.jar` file as build parameter.
 
 # How to configure the required parameters
 

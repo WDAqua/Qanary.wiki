@@ -50,6 +50,8 @@ In order for `localhost` to be available for networking between a component and 
 Otherwise, the pipeline will not be available on `http://localhost` inside the component's docker container.
 
 ```shell
+docker run --net host qanary-pipeline:latest
+
 docker run --net host example-component:latest
 ```
 
@@ -91,6 +93,7 @@ version: "3.5"
       environment:
         - "SPRING_BOOT_ADMIN_CLIENT_URL=http://example.pipeline.com:8000"
         - "SERVER_PORT=5000"
+        - "SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://component.host:5000"
       ports:
         - "5000:5000"
 ```

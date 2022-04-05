@@ -1,7 +1,7 @@
 # Fetching Images from the official Qanary repository on Docker Hub
 
 Up-to-date Docker images for Qanary components and the pipeline (reference) implementation are
-published on the [official Qanary repository]() on [Docker Hub](https://hub.docker.com).
+published on the official Qanary repository on [Docker Hub](https://hub.docker.com).
 
 *Note*: Always use the actual version tag when fetching Qanary component images. 
 Pulling an image with `latest` will currently not work.
@@ -15,8 +15,6 @@ Example:
 By default, building the Maven project will also create a Docker image for the Qanary component 
 and pipeline implementation. The corresponding image name and tag are displayed at the end of 
 the build process. 
-
-(TODO: include example output)
 
 # Building Docker iamges manually
 

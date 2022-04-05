@@ -19,7 +19,10 @@ If a Stardog triplestore is used, then the following properties need to be defin
 - `stardog.username`
 - `stardog.password`
 
-Note: you may implement your own triplestore connector that requires different properties.
+Note: You may implement your own triplestore connector that requires different properties.
+
+Note: If you cannot define your own triplestore this way and no other option is available, 
+then use the parameter `qanary.triplestore` as a fallback.
 
 SSL settings can be configured using the following properties:
 

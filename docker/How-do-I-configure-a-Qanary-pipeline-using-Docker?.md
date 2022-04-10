@@ -1,9 +1,9 @@
 # tl;dr
 
-In the simplest case you can start the Qanary pipeline and any compnents in the same 
-Docker network (most likely `host`) and connect the services using default parameters only.
+In the simplest case you can start *all relevant services* (pipeline, components and triplestore)
+in the same Docker network (most likely `host`) and connect the services using default parameters only.
 
-In more advanced use cases the host and port parameters may need to be changed. 
+However, for most production usecases the parameters used for networking need to be changed.
 
 This Guide will go over different configurations that might be necessary for the pipeline.
 
@@ -11,7 +11,8 @@ This Guide will go over different configurations that might be necessary for the
 
 There are several properties which might be configured, depending on the context:
 
-- `server.port`: the port on which the pipeline will be available 
+- `server.host`: the host on which the pipeline will be listening
+- `server.port`: the port on which the pipeline will be listening
 
 If a Stardog triplestore is used, then the following properties need to be defined:
 
@@ -21,8 +22,9 @@ If a Stardog triplestore is used, then the following properties need to be defin
 
 Note: You may implement your own triplestore connector that requires different properties.
 
-Note: If you cannot define your own triplestore this way and no other option is available, 
-then use the parameter `qanary.triplestore` as a fallback.
+Additionally, the property `qanary.triplestore` provides a fallback option if:
+* the Stardog triplestore is running on a different host to the pipeline 
+* you cannot define your own triplestore and no other options are available
 
 SSL settings can be configured using the following properties:
 
@@ -31,42 +33,58 @@ SSL settings can be configured using the following properties:
 - `server.ssl.key-store-password`: the password used to access the key store
 - `server.ssl.key-store-type`: the type of key store (JKS or PKCS12)
 
-Note: You can find more information about enabling SSL in this guide: ...
+Note: You can find more information about enabling SSL in this guide: [How-do-I-improve-the-security-of-my-implementation](../How-do-I-improve-the-security-of-my-implementation?.md)
 
 To override the default values set in `application.properties` the use of environment variables is encouraged.
 This is further described in this guide: [How do I configure Qanary services using Docker containers](./How-do-I-configure-Qanary-services-using-Docker-containers?.md)
 
 ## Configurations for Networking
 
+**Port configuration**
+
 Usually docker containers are self-contained. To access an application running on port `8080`
 *inside* a container, you need to map this port to one on your local machine
-with `-p <machine>:<container>` so that it can be reached from *outside*.
+with `-p <machine>:<container>` so that it can be reached from *outside* (i.e. the Internet).
 
 Alternatively, you may run the service insde the Docker network `host` which automatically 
 publishes the service on a host port matching the internal port. In that case you need to 
-override the default value for `server.port` to change which port your Qanary pipeline 
-will be available at!
+override the default value for `server.port` to change where your Qanary pipeline 
+will be available inside this network!
 
 Example: 
 * the pipeline is listening on port `8080` (default, as specified by property `server.port`) 
 *inside the docker container*, 
-* it needs to be available on `http://localhost:8000` on the Internet
+* it needs to be available on port `8000` on the Internet
 * you have two options:
-    1. map the internal port `8080` to your machine port `8000` with 
-       `docker run -p 8000:8080 qanary-pipeline:latest` 
+    1. map the internal port `8080` to your server port `8000` with 
+       `docker run -p 8000:8080 qanary-pipeline:latest` (recommended for production)
        OR
     2. change the `server.port` to `8000` and run the pipeline in the `host` network with
-       `docker run -e SERVER_PORT=8000 --net host qanary-pipeline:latest`
+       `docker run -e SERVER_PORT=8000 --net host qanary-pipeline:latest` 
 
-Note: In order for `localhost` to be available for networking between components and the
-pipeline, both need to be started in the same Docker network. 
-You can read more in this guide: [How-do-I-configure-a-Qanary-component-using-Docker?](./How-do-I-configure-a-Qanary-component-using-Docker?.md)
+Note: Using the `host` network is only encouraged if *all services* (i.e. pipeline, components,
+triplestore) can be started in this mode as well (see section below)!
+
+**Host configuration**
+
+In a production environment it might not be possible to start all components and the pipeline in 
+one `host` network. In such a case `http://localhost` is not an option for networking.
+
+Here, the property `server.host` needs to reflect the actual host where the Qanary pipeline 
+service is running.
+
+```bash
+docker run -e SERVER_HOST=http://example.pipeline example-pipeline:latest
+```
+
+For more information about networking between Qanary pipeline and components
+please see guide: [How-do-I-configure-a-Qanary-component-using-Docker?](./How-do-I-configure-a-Qanary-component-using-Docker?.md#Production)
 
 ## Docker-compose
 
 The configurations shown above using the standard `docker run` command can easily be applied in a `docker-compose.yml` file.
-To start an instance of the latest Qanary pipeline that is listening on port 
-`8000` and is connecting to a triplestore endpoint at `http://localhost:5820` 
+To start an instance of the latest Qanary pipeline that is listening on `http://example.pipeline:8000`
+and is connecting to a triplestore endpoint at `http://example.triplestore:5820` 
 the configuration could look like this:
 
 ```yaml
@@ -76,15 +94,16 @@ version: "3.5"
     pipeline:
       image: qanary/qanary-pipeline:latest
       environment:
-        - "STARDOG_URL=http://localhost:5820/"
+        - "SERVER_HOST=http://example.pipeline"
+        - "STARDOG_URL=http://example.triplestore:5820/"
         - "STARDOG_USERNAME=admin"
         - "STARDOG_PASSWORD=admin"
       ports:
         - "8000:8080"
 ```
 
-Note: If pipeline and components are started on the `host` network, you might define a pipeline
-similar to this example:
+Note: If the pipeline, components and the triplestore are all available on the same 
+`host` network, you might define a pipeline similar to this example:
 
 ```yaml
 version: "3.5"

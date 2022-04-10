@@ -1,9 +1,9 @@
 # tl;dr
 
-In the simplest case you can start the Qanary pipeline and any components in the same 
-Docker network (most likely `host`) and connect the services using default parameters only.
+In the simplest case you can start *all relevant services* (pipeline, components and triplestore)
+in the same Docker network (most likely `host`) and connect the services using default parameters only.
 
-In more advanced use cases the host and port parameters may need to be changed. 
+However, for most production usecases the parameters used for networking need to be changed.
 
 This Guide will go over different configurations that might be necessary for a component.
 
@@ -51,7 +51,7 @@ docker run --net host -e SERVER_PORT=8000 example-component:latest
 
 ## Production
 
-**Non-default port**
+**Port configuration**
 
 To register at the Qanary pipeline endpoint a component uses the property `server.port`. 
 Because of this the *published* port must be the same as the *exposed* port!
@@ -65,12 +65,13 @@ I would not be enough to simply map port `5555` (internal) to `8000` (external)!
 docker run -e SERVER_PORT=8000 -p 8000:8000 example-component:latest
 ```
 
-**Non-default host**
+**Host configuration**
 
 In a production environment it might not be possible to start all components and the pipeline in 
 one `host` network. In such a case the pipeline will not be available on `http://localhost`.
-For a component to connect to the Qanary pipeline `spring.boot.admin.client.url` has to be set to
-the actual pipeline endpoint (host and port). Typically, that would be an IP address or public URL.
+For a component to connect to the Qanary pipeline the property `spring.boot.admin.client.url`
+has to be set to the actual pipeline endpoint (host and port). 
+Typically, that would be an IP address or public URL.
 
 In turn, the pipeline needs to know on which address the component is available (on the Internet).
 For this the parameter `spring.boot.admin.client.instance.service-base-url` is used. 
@@ -78,8 +79,8 @@ Set this parameter to the IP address of public URL that your *component* will be
 
 ```bash
 docker run \
--e SPRING_BOOT_ADMIN_CLIENT_URL=http://example.pipeline.com:8080 \
--e SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://example.component.com:5555 \
+-e SPRING_BOOT_ADMIN_CLIENT_URL=http://example.pipeline:8080 \
+-e SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://example.component:5555 \
 -p 5555:5555 \
 example-component:latest
 ```
@@ -87,7 +88,7 @@ example-component:latest
 ## Docker-compose
 
 The configurations shown above using the standard `docker run` command can easily be applied in a `docker-compose.yml` file.
-To start the Qanary component `example-component` that is listening on port `5000` and is connecting to the pipeline endpoint at `http://example.pipeline.com:8000` the configuration would look like this:
+To start the Qanary component `example-component` that is listening on port `5000` and is connecting to the pipeline endpoint at `http://example.pipeline:8000` the configuration would look like this:
 
 ```yaml
 version: "3.5"
@@ -96,14 +97,14 @@ version: "3.5"
     example-component:
       image: example-component:latest
       environment:
-        - "SPRING_BOOT_ADMIN_CLIENT_URL=http://example.pipeline.com:8000"
+        - "SPRING_BOOT_ADMIN_CLIENT_URL=http://example.pipeline:8000"
         - "SERVER_PORT=5000"
-        - "SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://component.host:5000"
+        - "SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://example.component:5000"
       ports:
         - "5000:5000"
 ```
 
-Note: If pipeline and components are started on the `host` network, you might define a component
+Note: If pipeline and components are started on the same `host` network, you might define a component
 similar to this example:
 
 ```yaml

@@ -3,7 +3,8 @@
 In the simplest case you can start *all relevant services* (pipeline, components and triplestore)
 in the same Docker network (most likely `host`) and connect the services using default parameters only.
 
-However, for most production usecases the parameters used for networking need to be changed.
+However, in most production usecases the parameters used for networking need to be changed - most 
+importantly host, port and triplestore settings.
 
 This Guide will go over different configurations that might be necessary for the pipeline.
 
@@ -47,7 +48,7 @@ Usually docker containers are self-contained. To access an application running o
 with `-p <machine>:<container>` so that it can be reached from *outside* (i.e. the Internet).
 
 Alternatively, you may run the service insde the Docker network `host` which automatically 
-publishes the service on a host port matching the internal port. In that case you need to 
+publishes the service on a host port, matching the internal port. In that case you need to 
 override the default value for `server.port` to change where your Qanary pipeline 
 will be available inside this network!
 
@@ -71,7 +72,10 @@ In a production environment it might not be possible to start all components and
 one `host` network. In such a case `http://localhost` is not an option for networking.
 
 Here, the property `server.host` needs to reflect the actual host where the Qanary pipeline 
-service is running.
+service is running, so that the correct address of the pipeline can be communicated to 
+external services if required 
+(for example when loading local resources with SPARQL queries).
+
 
 ```bash
 docker run -e SERVER_HOST=http://example.pipeline example-pipeline:latest

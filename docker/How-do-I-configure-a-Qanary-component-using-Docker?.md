@@ -3,13 +3,9 @@
 In the simplest case you can start *all relevant services* (pipeline, components and triplestore)
 in the same Docker network (most likely `host`) and connect the services using default parameters only.
 
-However, for most production usecases the parameters used for networking need to be changed.
+However, for most production use cases the parameters used for networking need to be changed.
 
 This Guide will go over different configurations that might be necessary for a component.
-
-# Required Prior Knowledge
-
-tbd
 
 # How to configure the required parameters
 
@@ -73,9 +69,12 @@ For a component to connect to the Qanary pipeline the property `spring.boot.admi
 has to be set to the actual pipeline endpoint (host and port). 
 Typically, that would be an IP address or public URL.
 
-In turn, the pipeline needs to know on which address the component is available (on the Internet).
-For this the parameter `spring.boot.admin.client.instance.service-base-url` is used. 
-Set this parameter to the IP address of public URL that your *component* will be available at.
+In turn, the pipeline also needs to be able to connect to the component. 
+Therefore the component needs to be hosted on the Internet as well. 
+This can be achieved by setting the parameter `spring.boot.admin.client.instance.service-base-url`
+to the IP address or public URL that your *component* should be available at.
+To make your component accessible from the Internet, you may want to use 
+[ngrok](https://ngrok.com/docs).
 
 ```bash
 docker run \
@@ -84,6 +83,8 @@ docker run \
 -p 5555:5555 \
 example-component:latest
 ```
+
+Note: The use of ngrok is not described in this guide. Please see the official documentation: https://ngrok.com/docs
 
 ## Docker-compose
 

@@ -184,7 +184,7 @@ You retrieved a subgraph holding the created annotations using the following SPA
 
 # Conclusions and Next Steps
 
-You have created a simple Question Answering pipeline using existing [Qanary Basis Pipeline](https://github.com/WDAqua/Qanary) and the [Qanary Question Answering components](https://github.com/WDAqua/Qanary-question-answering-components). Simple questions can be answered now. Following you should test further questions, check other components of the [Qanary ecosystem](https://github.com/WDAqua/Qanary-question-answering-components), and [implement you own component](https://github.com/WDAqua/Qanary/wiki/How-do-I-integrate-a-new-component-in-Qanary%3F).
+You have created a simple Question Answering system using the existing [Qanary Standard Pipeline](https://github.com/WDAqua/Qanary) and the [Qanary Question Answering components](https://github.com/WDAqua/Qanary-question-answering-components). Simple questions can be answered now. Following you should test further questions, check other components of the [Qanary ecosystem](https://github.com/WDAqua/Qanary-question-answering-components), and [implement you own component](https://github.com/WDAqua/Qanary/wiki/How-do-I-integrate-a-new-component-in-Qanary%3F).
 
 We are happy to answer any of your questions. Please do not hesitate to [contact us](https://github.com/WDAqua/Qanary/wiki/Who-do-I-talk-to%3F).
 

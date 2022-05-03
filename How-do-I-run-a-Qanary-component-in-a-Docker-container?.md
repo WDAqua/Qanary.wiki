@@ -1,5 +1,7 @@
 # tl;dr
 
+TODO: update this (it doesn't really make sense)
+;
 Running a Qanary component in a Docker container requires some changes to its configuration.
 In a nutshell, the configuration needs to be stored in corresponding files.
 Additionally, you have to take of the uses endpoints to ensure communications from within and into the Docker container.
@@ -23,7 +25,10 @@ ADD target/${JAR_FILE} /qanary-service.jar
 ENTRYPOINT ["java", "-jar", "/qanary-service.jar"]
 ```
 
-By default, building the Maven project will also create a Docker image for the component. When building the image manually with the given Dockerfile (c.f. [Dockerfile documentation](https://docs.docker.com/engine/reference/builder/)) you will have to pass the location of the `.jar` file as build parameter.
+By default, building the Maven project will also create a Docker image for the component. 
+When building the image manually with the given Dockerfile 
+(c.f. [Dockerfile documentation](https://docs.docker.com/engine/reference/builder/)) 
+you will have to pass the location of the `.jar` file as build parameter.
 
 # How to configure the required parameters
 
@@ -31,6 +36,7 @@ There are two core attributes which should be configured:
 
 - `spring.boot.admin.client.url`: the Qanary pipeline endpoint that the Qanary component connects to
 - `server.port`: the port on which the Qanary component will be available inside the Docker container
+- `spring.boot.admin.client.instance.service-base-url`: the address that is used to register the component at the pipeline
 
 To override the default values set in `application.properties` the use of environment variables is encouraged.
 
@@ -44,6 +50,8 @@ In order for `localhost` to be available for networking between a component and 
 Otherwise, the pipeline will not be available on `http://localhost` inside the component's docker container.
 
 ```shell
+docker run --net host qanary-pipeline:latest
+
 docker run --net host example-component:latest
 ```
 
@@ -85,6 +93,7 @@ version: "3.5"
       environment:
         - "SPRING_BOOT_ADMIN_CLIENT_URL=http://example.pipeline.com:8000"
         - "SERVER_PORT=5000"
+        - "SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://component.host:5000"
       ports:
         - "5000:5000"
 ```

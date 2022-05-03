@@ -57,13 +57,13 @@ with `-p <machine>:<container>` so that it can be reached from *outside*.
 Example: 
 * the pipeline is listening on port `8080` (default, as specified by property `server.port`) 
 *inside the docker container*, 
-* it needs to be available on `http://localhost:5555`
+* it needs to be available on `http://localhost:8000`
 * you have two options:
-    1. map the internal port `8080` to your machine port `5555` with 
-       `docker run -p 5555:8080 qanary-pipeline:latest` 
+    1. map the internal port `8080` to your machine port `8000` with 
+       `docker run -p 8000:8080 qanary-pipeline:latest` 
        OR
-    2. change the `server.port` to `5555` and run the pipeline in the `host` network with
-       `docker run -e SERVER_PORT=5555 --net host qanary-pipeline:latest`
+    2. change the `server.port` to `8000` and run the pipeline in the `host` network with
+       `docker run -e SERVER_PORT=8000 --net host qanary-pipeline:latest`
 
 Options in docker-compose:
 tbd

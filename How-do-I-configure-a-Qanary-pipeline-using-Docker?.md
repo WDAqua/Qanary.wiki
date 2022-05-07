@@ -8,7 +8,12 @@ importantly host, port and triplestore settings.
 
 This Guide will go over different configurations that might be necessary for the pipeline.
 
-# Recommended Properties to be configured
+# Required Prior Knowledge
+
+ * [Docker basics](https://docs.docker.com/get-started/overview/)
+ * [How to get Docker images for Qanary services](./How-do-I-get-Docker-images-for-Qanary-components?.md)
+
+# How to configure the required parameters
 
 There are several properties which might be configured, depending on the context:
 
@@ -34,7 +39,7 @@ SSL settings can be configured using the following properties:
 - `server.ssl.key-store-password`: the password used to access the key store
 - `server.ssl.key-store-type`: the type of key store (JKS or PKCS12)
 
-Note: You can find more information about enabling SSL in this guide: [How-do-I-improve-the-security-of-my-implementation](../How-do-I-improve-the-security-of-my-implementation?.md)
+Note: You can find more information about enabling SSL in this guide: [How-do-I-improve-the-security-of-my-implementation](./How-do-I-improve-the-security-of-my-implementation?.md)
 
 To override the default values set in `application.properties` the use of environment variables is encouraged.
 This is further described in this guide: [How do I configure Qanary services using Docker containers](./How-do-I-configure-Qanary-services-using-Docker-containers?.md)
@@ -77,7 +82,7 @@ external services if required
 (for example when loading local resources with SPARQL queries).
 
 
-```bash
+```shell
 docker run -e SERVER_HOST=http://example.pipeline example-pipeline:latest
 ```
 
@@ -122,3 +127,7 @@ version: "3.5"
         - "STARDOG_PASSWORD=admin"
       network_mode: host
 ```
+
+# Summary
+
+In this tutorial you have learned how to run the Qanary Pipeline template as Docker container.

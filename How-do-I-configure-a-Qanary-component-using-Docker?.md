@@ -7,6 +7,12 @@ However, for most production use cases the parameters used for networking need t
 
 This Guide will go over different configurations that might be necessary for a component.
 
+# Required Prior Knowledge
+
+ * [Qanary: How to create a component](https://github.com/WDAqua/Qanary/wiki)
+ * [Docker basics](https://docs.docker.com/get-started/overview/)
+ * [How to get Docker images for Qanary services](./How-do-I-get-Docker-images-for-Qanary-components?.md)
+
 # How to configure the required parameters
 
 There are three main properties which should be configured, depending on the context:
@@ -32,7 +38,7 @@ docker containers.
 The simplest way to achieve this is to start the Qanary pipeline and components in the
 `host` network:
 
-```bash
+```shell
 docker run --net host <image>:<tag>
 ```
 
@@ -41,7 +47,7 @@ port as well:
 
 For example, to make a component available on port `8000` use the following command:
 
-```bash
+```shell
 docker run --net host -e SERVER_PORT=8000 example-component:latest
 ```
 
@@ -57,7 +63,7 @@ be set to `8000`, s.t., the Qanary pipeline can contact the component from the I
 
 I would not be enough to simply map port `5555` (internal) to `8000` (external)!
 
-```bash
+```shell
 docker run -e SERVER_PORT=8000 -p 8000:8000 example-component:latest
 ```
 
@@ -76,7 +82,7 @@ to the IP address or public URL that your *component* should be available at.
 To make your component accessible from the Internet, you may want to use 
 [ngrok](https://ngrok.com/docs).
 
-```bash
+```shell
 docker run \
 -e SPRING_BOOT_ADMIN_CLIENT_URL=http://example.pipeline:8080 \
 -e SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://example.component:5555 \
@@ -119,7 +125,6 @@ version: "3.5"
         - "SERVER_PORT=5000"
       network_mode: host
 ```
-
 
 # Summary
 

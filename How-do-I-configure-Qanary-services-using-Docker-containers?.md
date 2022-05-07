@@ -46,10 +46,10 @@ services:
   example-component:
     image: example-component:latest
       ports:
-	- "5555:5555"
+        - "5555:5555"
       environment:
-	- "SERVER_PORT=5555"
-	- "SPRING_BOOT_ADMIN_URL=http://example.pipeline:8080"
+        - "SERVER_PORT=5555"
+        - "SPRING_BOOT_ADMIN_URL=http://example.pipeline:8080"
         - "SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://example.component:5555"
 ```
 

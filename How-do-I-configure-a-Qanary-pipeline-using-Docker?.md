@@ -39,10 +39,10 @@ SSL settings can be configured using the following properties:
 - `server.ssl.key-store-password`: the password used to access the key store
 - `server.ssl.key-store-type`: the type of key store (JKS or PKCS12)
 
-Note: You can find more information about enabling SSL in this guide: [How-do-I-improve-the-security-of-my-implementation](./How-do-I-improve-the-security-of-my-implementation?.md)
+Note: You can find more information about enabling SSL in this guide: [How-do-I-improve-the-security-of-my-implementation](https://github.com/WDAqua/Qanary/wiki/How-do-I-improve-the-security-of-my-implementation%3F)
 
 To override the default values set in `application.properties` the use of environment variables is encouraged.
-This is further described in this guide: [How do I configure Qanary services using Docker containers](./How-do-I-configure-Qanary-services-using-Docker-containers?.md)
+This is further described in this guide: [How do I configure Qanary services using Docker containers](https://github.com/WDAqua/Qanary/wiki/How-do-I-configure-Qanary-services-using-Docker-containers%3F)
 
 ## Configurations for Networking
 

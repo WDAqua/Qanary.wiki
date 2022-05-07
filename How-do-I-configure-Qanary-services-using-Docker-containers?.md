@@ -45,12 +45,12 @@ version: "3.5"
 services:
   example-component:
     image: example-component:latest
-	ports:
-	  - "5555:5555"
-	environment:
-	  - "SERVER_PORT=5555"
-	  - "SPRING_BOOT_ADMIN_URL=http://example.pipeline:8080"
-      - "SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://example.component:5555"
+      ports:
+	- "5555:5555"
+      environment:
+	- "SERVER_PORT=5555"
+	- "SPRING_BOOT_ADMIN_URL=http://example.pipeline:8080"
+        - "SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://example.component:5555"
 ```
 
 # Specific Configurations
@@ -62,6 +62,6 @@ for networking might not be trivial.
 
 Please read the specific guides to learn more: 
 
-* [How-do-I-configure-a-Qanary-component-using-Docker](./How-do-I-configure-a-Qanary-component-using-Docker?.md)
-* [How-do-I-configure-a-Qanary-pipeline-using-Docker](./How-do-I-configure-a-Qanary-pipeline-using-Docker?.md)
-* [How-do-I-get-Docker-images-for-Qanary-components](./How-do-I-get-Docker-images-for-Qanary-components?.md)
+* [How-do-I-configure-a-Qanary-component-using-Docker](https://github.com/WDAqua/Qanary/wiki/How-do-I-configure-a-Qanary-component-using-Docker%3F)
+* [How-do-I-configure-a-Qanary-pipeline-using-Docker](https://github.com/WDAqua/Qanary/wiki/How-do-I-configure-a-Qanary-pipeline-using-Docker%3F)
+* [How-do-I-get-Docker-images-for-Qanary-components](https://github.com/WDAqua/Qanary/wiki/How-do-I-get-Docker-images-for-Qanary-components%3F)

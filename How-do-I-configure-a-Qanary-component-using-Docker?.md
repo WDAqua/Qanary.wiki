@@ -3,7 +3,7 @@
 In the simplest case you can start *all relevant services* (pipeline, components and triplestore)
 in the same Docker network (most likely `host`) and connect the services using default parameters only.
 
-However, for most production use cases the parameters used for networking need to be changed.
+However, for most production use cases, the parameters used for networking need to be changed.
 
 This Guide will go over different configurations that might be necessary for a component.
 
@@ -11,7 +11,7 @@ This Guide will go over different configurations that might be necessary for a c
 
  * [Qanary: How to create a component](https://github.com/WDAqua/Qanary/wiki)
  * [Docker basics](https://docs.docker.com/get-started/overview/)
- * [How to get Docker images for Qanary services](./How-do-I-get-Docker-images-for-Qanary-components?.md)
+ * [How to get Docker images for Qanary services](https://github.com/WDAqua/Qanary/wiki/How-do-I-get-Docker-images-for-Qanary-components%3F)
 
 # How to configure the required parameters
 
@@ -22,7 +22,7 @@ There are three main properties which should be configured, depending on the con
 - `spring.boot.admin.client.instance.service-base-url`: the address that is used to register the component at the pipeline
 
 To override the default values set in `application.properties` the use of environment variables is encouraged.
-This is further described in this guide: [How do I configure Qanary services using Docker containers](./How-do-I-configure-Qanary-services-using-Docker-containers?.md)
+This is further described in this guide: [How do I configure Qanary services using Docker containers](https://github.com/WDAqua/Qanary/wiki/How-do-I-configure-Qanary-services-using-Docker-containers%3F)
 
 *Remark:* The specific configurations might differ in a development or production environment.
 
@@ -42,7 +42,7 @@ The simplest way to achieve this is to start the Qanary pipeline and components 
 docker run --net host <image>:<tag>
 ```
 
-To avoid port conflicts when running multiple components you might have to override the component 
+To avoid port conflicts when running multiple components, you might have to override the component 
 port as well:
 
 For example, to make a component available on port `8000` use the following command:
@@ -55,8 +55,8 @@ docker run --net host -e SERVER_PORT=8000 example-component:latest
 
 **Port configuration**
 
-To register at the Qanary pipeline endpoint a component uses the property `server.port`. 
-Because of this the *published* port must be the same as the *exposed* port!
+To register at the Qanary pipeline endpoint, a component uses the property `server.port`. 
+Because of this, the *published* port must be the same as the *exposed* port!
 For example, if a Qanary component is supposed to be published on port `8000` (on the Internet)
 but the default port is `5555` (inside the Docker container) its `server.port` parameter has to 
 be set to `8000`, s.t., the Qanary pipeline can contact the component from the Internet.
@@ -69,9 +69,9 @@ docker run -e SERVER_PORT=8000 -p 8000:8000 example-component:latest
 
 **Host configuration**
 
-In a production environment it might not be possible to start all components and the pipeline in 
-one `host` network. In such a case the pipeline will not be available on `http://localhost`.
-For a component to connect to the Qanary pipeline the property `spring.boot.admin.client.url`
+In a production environment, it might not be possible to start all components and the pipeline in 
+one `host` network. In such a case, the pipeline will not be available on `http://localhost`.
+For a component to connect to the Qanary pipeline, the property `spring.boot.admin.client.url`
 has to be set to the actual pipeline endpoint (host and port). 
 Typically, that would be an IP address or public URL.
 
@@ -128,6 +128,6 @@ version: "3.5"
 
 # Summary
 
-In this tutorial you have learned how to run and configure Qanary components using Docker, 
+In this tutorial, you have learned how to run and configure Qanary components using Docker, 
 and connect them to a Qanary pipeline instance.
 

@@ -10,7 +10,7 @@ Use environment variables to set or override properties.
 
 # Defining Property Values
 
-For both the Qanary pipeline as well as components, configuration properties are
+For both the Qanary pipeline and components, configuration properties are
 defined in a `local.properties` file as key-value pairs: `property.name=value`.
 
 To override the default values set in `application.properties` the use of environment variables 
@@ -56,7 +56,7 @@ services:
 # Specific Configurations
 
 This guide is only meant to give you a general overview. Qanary components and pipeline 
-implementations will require differnet parameters, based on the context. 
+implementations will require different parameters, based on the context. 
 Especially when connecting components to a pipeline, setting the correct parameters
 for networking might not be trivial. 
 

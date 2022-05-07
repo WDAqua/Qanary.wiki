@@ -3,7 +3,7 @@
 In the simplest case you can start *all relevant services* (pipeline, components and triplestore)
 in the same Docker network (most likely `host`) and connect the services using default parameters only.
 
-However, in most production usecases the parameters used for networking need to be changed - most 
+However, in most production use cases the parameters used for networking need to be changed - most 
 importantly host, port and triplestore settings.
 
 This Guide will go over different configurations that might be necessary for the pipeline.
@@ -11,7 +11,7 @@ This Guide will go over different configurations that might be necessary for the
 # Required Prior Knowledge
 
  * [Docker basics](https://docs.docker.com/get-started/overview/)
- * [How to get Docker images for Qanary services](./How-do-I-get-Docker-images-for-Qanary-components?.md)
+ * [How to get Docker images for Qanary services](https://github.com/WDAqua/Qanary/wiki/How-do-I-get-Docker-images-for-Qanary-components%3F)
 
 # How to configure the required parameters
 
@@ -48,12 +48,12 @@ This is further described in this guide: [How do I configure Qanary services usi
 
 **Port configuration**
 
-Usually docker containers are self-contained. To access an application running on port `8080`
+Usually, docker containers are self-contained. To access an application running on port `8080`
 *inside* a container, you need to map this port to one on your local machine
 with `-p <machine>:<container>` so that it can be reached from *outside* (i.e. the Internet).
 
-Alternatively, you may run the service insde the Docker network `host` which automatically 
-publishes the service on a host port, matching the internal port. In that case you need to 
+Alternatively, you may run the service inside the Docker network `host` which automatically 
+publishes the service on a host port, matching the internal port. In that case, you need to 
 override the default value for `server.port` to change where your Qanary pipeline 
 will be available inside this network!
 
@@ -73,13 +73,13 @@ triplestore) can be started in this mode as well (see section below)!
 
 **Host configuration**
 
-In a production environment it might not be possible to start all components and the pipeline in 
-one `host` network. In such a case `http://localhost` is not an option for networking.
+In a production environment, it might not be possible to start all components and the pipeline in 
+one `host` network. In such a case, `http://localhost` is not an option for networking.
 
 Here, the property `server.host` needs to reflect the actual host where the Qanary pipeline 
 service is running, so that the correct address of the pipeline can be communicated to 
 external services if required 
-(for example when loading local resources with SPARQL queries).
+(for example, when loading local resources with SPARQL queries).
 
 
 ```shell
@@ -118,7 +118,7 @@ Note: If the pipeline, components and the triplestore are all available on the s
 version: "3.5"
   services:
 
-	pipeline:
+  pipeline:
       image: qanary/qanary-pipeline:latest
       environment:
         - "SERVER_PORT=8000"

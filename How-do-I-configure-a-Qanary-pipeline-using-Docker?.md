@@ -87,7 +87,7 @@ docker run -e SERVER_HOST=http://example.pipeline example-pipeline:latest
 ```
 
 For more information about networking between Qanary pipeline and components
-please see guide: [How-do-I-configure-a-Qanary-component-using-Docker?](./How-do-I-configure-a-Qanary-component-using-Docker?.md#Production)
+please see guide: [How-do-I-configure-a-Qanary-component-using-Docker?](https://github.com/WDAqua/Qanary/wiki/How-do-I-configure-a-Qanary-component-using-Docker%3F#Production)
 
 ## Docker-compose
 

@@ -17,7 +17,7 @@
      - [Entity Linking Benchmark for QA (R2)](https://github.com/WDAqua/Qanary/wiki/Entity-Linking-Benchmark-for-QA-(R2))
      - [Demo: How to Create a Question Answering System capable of Analyzing the Question "What is the real name of Batman?"](https://github.com/WDAqua/Qanary/wiki/Demo:-How-to-Create-a-Question-Answering-System-capable-of-Analyzing-the-Question-%22What-is-the-real-name-of-Batman%3F%22)
 - [How do I create a new Qanary component?](https://github.com/WDAqua/Qanary/wiki/How-do-I-create-a-new-Qanary-component%3F)
-- [How do I configure Qanary Services using Docker containers?](https://github.com/WDAqua/Qanary/wiki/How-do-I-configure-Qanary-servivces-using-Docker-containers%3F)
+- [How do I configure Qanary Services using Docker containers?](https://github.com/WDAqua/Qanary/wiki/How-do-I-configure-Qanary-services-using-Docker-containers%3F)
      - [How do I configure a Qanary pipeline using Docker?](https://github.com/WDAqua/Qanary/wiki/How-do-I-configure-a-Qanary-pipeline-using-Docker%3F)
      - [How do I configure a Qanary component using Docker?](https://github.com/WDAqua/Qanary/wiki/How-do-I-configure-a-Qanary-component-using-Docker%3F)
      - [How do I get Docker images for Qanary services](https://github.com/WDAqua/Qanary/wiki/How-do-I-get-Docker-images-for-Qanary-components%3F)

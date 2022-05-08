@@ -1,5 +1,7 @@
 We try to make all Qanary components available at [Dockerhub](https://hub.docker.com/u/qanary). Using such components makes the integration very easy.
 
+Requirement: You already have *Docker* and [*Docker Compose* installed on your system](https://docs.docker.com/compose/install/).
+
 ## A simple Question Answering system
 
 For the sake of this simple example, we define a system consisting of two components following the *tiny tutorial* configuration. The used components are:
@@ -77,7 +79,7 @@ Finally, you can hit the *start button*.
 
 ## Evaluate the computed results of your Qanary process
 
-If everything has worked, then you will see the basic information of the now executed Qanary process: 
+If everything has worked, then you will see the basic information of the now executed Qanary process (see the following screenshot for exemplary values and their representation in the Web UI): 
 
 ![A list of the results of the Qanary process as seen below](https://github.com/WDAqua/Qanary/blob/master/doc/unedited-results.png)
 
@@ -86,15 +88,35 @@ If everything has worked, then you will see the basic information of the now exe
 * `Qanary question analysis outgraph`
 * `Question URI`
 
-For now, we only use the first and the third property to evaluate the results.
+For now, we only use the first and the third property to evaluate the results (see the following screenshot for exemplary values and their representation in the Web UI).
 
 ![Qanary triplestore endpoint and Qanary question analysis outgraph](https://github.com/WDAqua/Qanary/blob/master/doc/highlighted-results.png)
 
 For this purpose, go to the section "SPARQL query editor" which is an integrated [Yasgui](https://yasgui.org/) interface for querying a triplestore.
 
-Following the given configuration the input field needs to be filled with `http://localhost:8080/sparql` (which earlier listed as `Qanary triplestore endpoint`).
+Following the given configuration, the input field needs to be filled with `http://localhost:8080/sparql` (which earlier listed as `Qanary triplestore endpoint`). In the textarea, you can insert a SPARQL query. To get only the computed DBpedia SPARQL query, you might use the following query to the Qanary triplestore:
 
-In the textarea you can insert a SPARQL query. To fetch all annotations that were computed during the last process we use the `Qanary question analysis outgraph` (i.e., you need to replace the part of the SPAQL query with the value shown in your UI).
+![Endpoint input field and outgraph URI after FROM in SPARQL query](https://github.com/WDAqua/Qanary/blob/master/doc/highlighted-query-editor.png)
+
+*Important:* Keep in mind to always use the `Qanary question analysis outgraph` (i.e., you need to replace the part of the following SPARQL query with the value shown in your UI).
+
+```sparql
+###########################################################
+# get computed SPARQL query
+###########################################################
+PREFIX oa: <http://www.w3.org/ns/openannotation/core/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX qa: <http://www.wdaqua.eu/qa#>
+
+SELECT ?sparql
+FROM <Qanary question analysis outgraph>
+WHERE {
+    ?annotationId rdf:type qa:AnnotationOfAnswerSPARQL.
+    ?annotationId oa:hasBody ?sparql.
+}
+```
+
+To fetch all annotations that were computed during the last process, you might use the following SPARQL query:
 
 ```sparql
 ###########################################################
@@ -116,31 +138,11 @@ WHERE {
 }
 ```
 
-![Endpoint input field and outgraph URI after FROM in SPARQL query](https://github.com/WDAqua/Qanary/blob/master/doc/highlighted-query-editor.png)
-
-You should see the properties of the annotations that were created by the two components including the `score` and the creation date (`annotatedAt`).
-
-To get only the computed DBpedia SPARQL query you might use the following query to the Qanary triplestore:
-
-```sparql
-###########################################################
-# get computed SPARQL query
-###########################################################
-PREFIX oa: <http://www.w3.org/ns/openannotation/core/>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX qa: <http://www.wdaqua.eu/qa#>
-
-SELECT ?sparql
-FROM <Qanary question analysis outgraph>
-WHERE {
-    ?annotationId rdf:type qa:AnnotationOfAnswerSPARQL.
-    ?annotationId oa:hasBody ?sparql.
-}
-```
+You should see the properties of the annotations that were created by the two components, including the `score` and the creation date (`annotatedAt`).
 
 ## Possible Next Steps
 
-As possible next steps you might
+As possible next steps, you might ...
 
 * add [more Qanary components](https://github.com/WDAqua/Qanary-question-answering-components) to your system, or 
 * use the [Qanary Chatbot UI](https://github.com/WDAqua/Qanary-Chatbot-UI), or

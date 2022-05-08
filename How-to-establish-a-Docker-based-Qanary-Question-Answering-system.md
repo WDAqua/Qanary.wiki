@@ -1,54 +1,53 @@
-We try to make all Qanary components available at [Dockerhub](https://hub.docker.com/u/qanary). Using such compoents makes the integration very easy.
+We try to make all Qanary components available at [Dockerhub](https://hub.docker.com/u/qanary). Using such components makes the integration very easy.
 
 ## A simple Question Answering system
 
-For the sake of this simple example, we define a system consisting of two components following the *tiny tutorial* configuration. The used component are:
+For the sake of this simple example, we define a system consisting of two components following the *tiny tutorial* configuration. The used components are:
 
-* [NED-DBpediaSpotlight](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-NED-DBpedia-Spotlight) (a ***N**amed **E**ntity **D**isambiguation* component): The component uses the [DBpedia Spotlight API](https://www.dbpedia-spotlight.org/) to search and annotate the given question with DBpdia entities.
+* [NED-DBpedia-Spotlight](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-NED-DBpedia-Spotlight) (a ***N**amed **E**ntity **D**isambiguation* component): The component uses the [DBpedia Spotlight API](https://www.dbpedia-spotlight.org/) to search and annotate the given question with DBpedia entities.
 * [QB-SimpleRealNameOfSuperHero](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-QB-SimpleRealNameOfSuperHero) (a ***Q**uery **B**uilder* component): If a Named Entity from DBpedia was recognized in the given question and the question starts with `What is the real name of `, then a SPARQL query is computed by this component that can be used to fetch the real name of a superhero from the [DBpedia knowledge graph](https://dbpedia.org/).
 
 ## Use docker-compose to run your Qanary Question Answering system 
 
-It is very easy to etablish a Question Answering system based on Docker images `docker-compose` (cf. [docker-compose documentation](https://docs.docker.com/compose/gettingstarted/)). Save the following content to a file `docker-compose.yml`.
+It is very easy to establish a Question Answering system based on Docker images and `docker-compose` (cf. [docker-compose documentation](https://docs.docker.com/compose/gettingstarted/)). Save the following content to a file called `docker-compose.yml`.
 
-```yaml
-version: "3.7"
-services: 
-    qanary_pipeline:
-        image: qanary/qanary-pipeline:latest
-        ports:
-                    - 8080:8080
-        restart: unless-stopped
-        environment:
-                - SERVER_PORT=8080
-                - STARDOG_URL=http://demos.swe.htwk-leipzig.de:40100/
-                - STARDOG_USERNAME=admin
-                - STARDOG_PASSWORD=admin
-                - QANARY_PROCESS_ALLOW-ADDITIONAL-TRIPLES=false
-                - SERVER_HOST=http://localhost
-        network_mode: host
-    ned-dbpedia-spotlight: 
-        image: qanary/qanary-component-ned-dbpedia-spotlight:latest
-        ports:
-            - 40113:40113
-        restart: unless-stopped
-        environment:
-            - SERVER_PORT=40113
-            - SPRING_BOOT_ADMIN_URL=http://localhost:8080
-            - SERVER_HOST=http://localhost
-            - SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://localhost:40113
-        network_mode: host
-    qb-simplerealnameofsuperhero:
-        image: qanary/qanary-component-qb-simplerealnameofsuperhero:latest
-        ports:
-            - 40114:40114
-        restart: unless-stopped
-        environment:
-            - SERVER_PORT=40114
-            - SPRING_BOOT_ADMIN_URL=http://localhost:8080
-            - SERVER_HOST=http://localhost
-            - SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://localhost:40114
-        network_mode: host
+```yamlversion: "3.7"
+services:
+  qanary_pipeline:
+    image: qanary/qanary-pipeline:latest
+    ports:
+      - 8080:8080
+    restart: unless-stopped
+    environment:
+      - SERVER_PORT=8080
+      - STARDOG_URL=http://demos.swe.htwk-leipzig.de:40100/
+      - STARDOG_USERNAME=admin
+      - STARDOG_PASSWORD=admin
+      - QANARY_PROCESS_ALLOW-ADDITIONAL-TRIPLES=false
+      - SERVER_HOST=http://localhost
+    network_mode: host
+  ned-dbpedia-spotlight:
+    image: qanary/qanary-component-ned-dbpedia-spotlight:latest
+    ports:
+      - 40113:40113
+    restart: unless-stopped
+    environment:
+      - SERVER_PORT=40113
+      - SPRING_BOOT_ADMIN_URL=http://localhost:8080
+      - SERVER_HOST=http://localhost
+      - SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://localhost:40113
+    network_mode: host
+  qb-simplerealnameofsuperhero:
+    image: qanary/qanary-component-qb-simplerealnameofsuperhero:latest
+    ports:
+      - 40114:40114
+    restart: unless-stopped
+    environment:
+      - SERVER_PORT=40114
+      - SPRING_BOOT_ADMIN_URL=http://localhost:8080
+      - SERVER_HOST=http://localhost
+      - SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://localhost:40114
+    network_mode: host
 ```
 
 Here, we assume that the system runs locally (`localhost`) and uses a demo installation of the Stardog triplestore. The two components `ned-dbpedia-spotlight` and `qb-simplerealnameofsuperhero` point to the Qanary pipeline component, which will be started on port `8080`.

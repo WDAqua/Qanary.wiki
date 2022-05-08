@@ -11,12 +11,11 @@ For the sake of this simple example, we define a system consisting of two compon
 
 It is very easy to establish a Question Answering system based on Docker images and `docker-compose` (cf. [docker-compose documentation](https://docs.docker.com/compose/gettingstarted/)). Save the following content to a file called `docker-compose.yml`.
 
-```yamlversion: "3.7"
+```yaml
+version: "3.7"
 services:
   qanary_pipeline:
     image: qanary/qanary-pipeline:latest
-    ports:
-      - 8080:8080
     restart: unless-stopped
     environment:
       - SERVER_PORT=8080
@@ -28,8 +27,6 @@ services:
     network_mode: host
   ned-dbpedia-spotlight:
     image: qanary/qanary-component-ned-dbpedia-spotlight:latest
-    ports:
-      - 40113:40113
     restart: unless-stopped
     environment:
       - SERVER_PORT=40113
@@ -37,10 +34,10 @@ services:
       - SERVER_HOST=http://localhost
       - SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://localhost:40113
     network_mode: host
+    depends_on:
+      - "qanary_pipeline"
   qb-simplerealnameofsuperhero:
     image: qanary/qanary-component-qb-simplerealnameofsuperhero:latest
-    ports:
-      - 40114:40114
     restart: unless-stopped
     environment:
       - SERVER_PORT=40114
@@ -48,6 +45,8 @@ services:
       - SERVER_HOST=http://localhost
       - SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://localhost:40114
     network_mode: host
+    depends_on:
+      - "qanary_pipeline"
 ```
 
 Here, we assume that the system runs locally (`localhost`) and uses a demo installation of the Stardog triplestore. The two components `ned-dbpedia-spotlight` and `qb-simplerealnameofsuperhero` point to the Qanary pipeline component, which will be started on port `8080`.
@@ -80,12 +79,18 @@ Finally, you can hit the *start button*.
 
 If everything has worked, then you will see the basic information of the now executed Qanary process: 
 
+![A list of the results of the Qanary process as seen below](https://github.com/WDAqua/Qanary/blob/master/doc/unedited-results.png)
+
 * `Qanary triplestore endpoint`
 * `Qanary question analysis ingraph`
 * `Qanary question analysis outgraph`
 * `Question URI`
 
-For now, we only use the first and the third property to evaluate the results. For this purpose, go to the section "SPARQL query editor" which is an integrated [Yasgui](https://yasgui.org/) interface for querying a triplestore.
+For now, we only use the first and the third property to evaluate the results.
+
+![Qanary triplestore endpoint and Qanary question analysis outgraph](https://github.com/WDAqua/Qanary/blob/master/doc/highlighted-results.png)
+
+For this purpose, go to the section "SPARQL query editor" which is an integrated [Yasgui](https://yasgui.org/) interface for querying a triplestore.
 
 Following the given configuration the input field needs to be filled with `http://localhost:8080/sparql` (which earlier listed as `Qanary triplestore endpoint`).
 
@@ -110,6 +115,8 @@ WHERE {
     ?annotation oa:annotatedAt ?annotatedAt .
 }
 ```
+
+![Endpoint input field and outgraph URI after FROM in SPARQL query](https://github.com/WDAqua/Qanary/blob/master/doc/highlighted-query-editor.png)
 
 You should see the properties of the annotations that were created by the two components including the `score` and the creation date (`annotatedAt`).
 

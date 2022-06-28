@@ -9,6 +9,7 @@
    <BR>... [using Java?](https://github.com/WDAqua/Qanary/wiki/How-do-I-implement-a-new-Qanary-component-using-Java%3F)
    <BR>... [using Python (Qanary Helpers)?](https://github.com/WDAqua/Qanary/wiki/How-to-Implement-a-Qanary-Component-using-Python-Qanary-Helpers)
    <BR>... [using Python (plain Flask service)?](https://github.com/WDAqua/Qanary/wiki/How-to-Implement-a-Qanary-Component-using-Python)
+- [How to start a standard java Qanary component?](https://github.com/WDAqua/Qanary/wiki//How-to-start-a-standard-java-Qanary-component)
 - [How do I define my own Question Answering system?](https://github.com/WDAqua/Qanary/wiki/How-to-define-your-own-Question-Answering-system%3F)
 - [How do I configure the Qanary pipeline implementation?](https://github.com/WDAqua/Qanary/wiki/Configuration-Parameters-of-a-Qanary-Pipeline)
 - [FAQ for Developers](https://github.com/WDAqua/Qanary/wiki/Frequently-Asked-Questions)

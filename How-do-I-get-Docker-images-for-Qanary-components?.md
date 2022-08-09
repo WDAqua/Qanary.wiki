@@ -16,7 +16,7 @@ By default, building the Maven project will also create a Docker image for the Q
 and pipeline implementation. The corresponding image name and tag are displayed at the end of 
 the build process. 
 
-# Building Docker iamges manually
+# Building Docker images manually
 
 Components built using the [Qanary Maven Archetype](https://github.com/WDAqua/Qanary/tree/master/qanary_component-archetype) come with a predefined Dockerfile.
 
@@ -39,3 +39,27 @@ Example:
   in the directory Qanary/qanary_pipeline-template/ to build the Docker image for Qanary 
   pipeline version 3.0.0
 
+# Pushing Docker to Dockerhub
+
+To publish created Docker images to a personal repository on Dockerhub
+you will need to rename the created image, s.t. it contains the name of the 
+repository: 
+
+For example, official images for the Qanary framework and components are published on the
+`qanary` repository: `qanary/qanary-pipeline:latest`
+
+To automatically generate this image name when building the Docker image with maven, 
+set the `docker.image.prefix` in the components `pom.xml` accordingly:
+
+```xml
+  <properties>
+      ...
+      <docker.image.prefix>YOUR_REPOSITORY</docker.image.prefix>
+      <docker.image.name>YOUR_COMPONENT_NAME</docker.image.name>
+      ...
+  </properties>
+```
+
+Alternatively you can rename created images manually with `docker image tag`.
+
+Then push the image to Dockerhub: `docker push <image>`

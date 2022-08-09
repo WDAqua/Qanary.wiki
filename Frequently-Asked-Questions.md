@@ -63,6 +63,24 @@ You can see the effect in the output:
 Note: Only an executable JAR is created (see folder: `/<componentname>/target`).
 
 
+## Q: How do I create a Docker image?
+
+### A: Components using Maven automatically create a Docker image.
+
+**Note**: If your component does not use Maven (i.e. components built with Python) you can find
+more detailed information here: [How-do-I-get-Docker-images-for-Qanary-components?](https://github.com/WDAqua/Qanary/wiki/How-do-I-get-Docker-images-for-Qanary-components%3F).
+
+
+## Q: How do I push a Docker image to Dockerhub?
+
+### A: Images can be pushed to Dockerhub using the command line
+
+Push an image to Dockerhub using `docker push repository/image:tag`, 
+where repository is your Dockerhub repository where the image should be published.
+
+**Note**: you need to be logged in with your credentials: `docker login`
+
+
 ## Q: How can I identify the available components in a Qanary system?
 
 ### A: Look at the component's configuration (mostly `application.properties`) or the Web-based Qanary Pipeline admin interface.

@@ -65,7 +65,7 @@ Note: Only an executable JAR is created (see folder: `/<componentname>/target`).
 
 ## Q: How do I create a Docker image?
 
-### A: Components using Maven automatically create a Docker image.
+### A: For Components built with Maven, a Docker image is created automatically.
 
 **Note**: If your component does not use Maven (i.e. components built with Python) you can find
 more detailed information here: [How-do-I-get-Docker-images-for-Qanary-components?](https://github.com/WDAqua/Qanary/wiki/How-do-I-get-Docker-images-for-Qanary-components%3F).

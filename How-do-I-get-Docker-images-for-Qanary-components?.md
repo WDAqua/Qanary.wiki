@@ -39,7 +39,7 @@ Example:
   in the directory Qanary/qanary_pipeline-template/ to build the Docker image for Qanary 
   pipeline version 3.0.0
 
-# Pushing Docker to Dockerhub
+# Pushing images to Dockerhub
 
 To publish created Docker images to a personal repository on Dockerhub
 you will need to rename the created image, s.t. it contains the name of the 

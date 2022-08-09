@@ -48,7 +48,7 @@ repository:
 For example, official images for the Qanary framework and components are published on the
 `qanary` repository: `qanary/qanary-pipeline:latest`
 
-To automatically generate this image name when building the Docker image with maven, 
+To automatically generate this image name when building the Docker image with Maven, 
 set the `docker.image.prefix` in the components `pom.xml` accordingly:
 
 ```xml

@@ -31,7 +31,7 @@ ADD target/${JAR_FILE} /qanary-service.jar
 ENTRYPOINT ["java", "-jar", "/qanary-service.jar"]
 ```
 
-When building the image manually with the given Dockerfile (c.f. [Dockerfile documentation](https://docs.docker.com/engine/reference/builder/)) you need to pass the location of the `.jar` file as build parameter (this is done automatically in the Maven process).
+When building the image manually with the given Dockerfile (cf. [Dockerfile documentation](https://docs.docker.com/engine/reference/builder/)) you need to pass the location of the `.jar` file as build parameter (this is done automatically in the Maven process).
 
 Example: Use the following command in the directory Qanary/qanary_pipeline-template/ to build the Docker image for Qanary pipeline version 3.0.0:
 

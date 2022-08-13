@@ -31,7 +31,9 @@ services:
 
 
 ## Q: While starting a component, I received an error message. How can I solve it?
+
 I developed a component, while starting it, the following error message is printed.
+
 ```
 Running with Spring Boot v1.3.3.RELEASE, Spring v4.2.5.RELEASE
 2017-02-10 20:50:36.978  INFO 8217 --- [           main] e.w.qanary.geospatialsearch.Application  : No active profile set, falling back to default profiles: default
@@ -39,36 +41,44 @@ Running with Spring Boot v1.3.3.RELEASE, Spring v4.2.5.RELEASE
 2017-02-10 20:50:45.622  INFO 8217 --- [           main] o.s.c.support.DefaultLifecycleProcessor  : Starting beans in phase 0
 2017-02-10 20:50:46.219 ERROR 8217 --- [           main] o.a.coyote.http11.Http11NioProtocol      : Failed to start end point associated with ProtocolHandler ["http-nio-5555"]
 ```
+
 ### A: Please check for duplicate port use.
+
 While starting a component, it is bound to a port on your machine. If you run several components on your machine, you have to ensure that all components use different ports. To check this at a (Linux) shell, you can use the following command to check the currently used ports (execute in your main Qanary development directory): 
-```
+
+```shell
 grep -R --exclude-dir="target" "server\.port=" | sort
 ```
 
 ## Q: How can I skip building the Docker image?
+
 Building the Docker instances of the Qanary components takes some time and disk space. Can I skip the creation of the Docker images?
 
 ### A: Skip the Docker instances with the Maven parameter `-DskipDockerBuild`.
+
 While building the Qanary components with Maven, you can add the switch `-DskipDockerBuild`, e.g.:
-```
+
+```shell
 mvn -DskipDockerBuild package
 ```
+
 You can see the effect in the output:
+
 ```
 [INFO] Skipping docker build
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
 ```
-Note: Only an executable JAR is created (see folder: `/<componentname>/target`).
+
+**Note:** Only an executable JAR is created (see folder: `/<componentname>/target`).
 
 
 ## Q: How do I create a Docker image?
 
 ### A: For Components built with Maven, a Docker image is created automatically.
 
-**Note**: If your component does not use Maven (i.e. components built with Python) you can find
-more detailed information here: [How-do-I-get-Docker-images-for-Qanary-components?](https://github.com/WDAqua/Qanary/wiki/How-do-I-get-Docker-images-for-Qanary-components%3F).
+**Note**: If your component does not use Maven (i.e., components built with Python), you can find more detailed information here: [How-do-I-get-Docker-images-for-Qanary-components?](https://github.com/WDAqua/Qanary/wiki/How-do-I-get-Docker-images-for-Qanary-components%3F).
 
 
 ## Q: How do I push a Docker image to Dockerhub?
@@ -112,8 +122,7 @@ For more details, see the tutorial [[Setting-custom-headers-in-YASGUI-tabs]].
 
 ## Q: An answer query was stored in the Qanary triplestore. Why can't I add it to a new Yasgui tab in the simple test frontend (locally available at http://localhost:8080/startquestionansweringwithtextquestion)?
 
-Your Qanary process computed an answer query that was stored in the Qanary triplestore. However, while using the button `Add the computed SPARQL query of your Question Answering process as a new SPARQL query tab`
-the created query does not appear (automatically) in one of the Yasgui tabs.
+Your Qanary process computed an answer query that was stored in the Qanary triplestore. However, while using the button `Add the computed SPARQL query of your Question Answering process as a new SPARQL query tab` the created query does not appear (automatically) in one of the Yasgui tabs.
 
 ### A: This is likely caused by the Web browser prohibiting access to a non-HTTPS connection.
 

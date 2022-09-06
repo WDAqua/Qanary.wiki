@@ -1,3 +1,5 @@
+**NOTE: Some resources used in this tutorial are outdated and no longer produce the expected results!**
+
 This tutorial is the short version of the tutorial we gave at the [ESWC 2018](https://2018.eswc-conferences.org) called ["Build a Question Answering System Overnight"](http://qatutorial.sda.tech) ([original resources](https://github.com/AskNowQA/QA-Tutorial)). 
 
 The following steps are aiming at creating a triplestore based on existing components being capable of creating a simple Question Answering pipeline using the [Qanary framework](https://github.com/WDAqua/Qanary). After this tutorial, you should be enabled to analyze the created data and to extend the Question Answering system for your needs.

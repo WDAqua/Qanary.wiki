@@ -1,16 +1,18 @@
+:toc:
+
 ## Q: For quality benchmarks, the Qanary components have to execute the same tasks many times. Can I speed up the process?
 
-Several components support caching. It just needs to be configured. To do so, you need to define the environment parameter `qanary.webservicecalls.cache.specs`. As in Qanary the [Caffeine caching library](https://github.com/ben-manes/caffeine) is used, the configuration is done with the Caffeine syntax. 
+Several components support caching. It just needs to be configured. To do so, you need to define the environment parameter `qanary.webservicecalls.cache.specs`. As in Qanary the https://github.com/ben-manes/caffeine[Caffeine caching library] is used, the configuration is done with the Caffeine syntax. 
 
-#### Example: `application.properties`
+### Example: `application.properties`
 
 ```properties
 qanary.webservicecalls.cache.specs=maximumSize=33333,expireAfterAccess=360s
 ```
 
-#### Example: in `docker-compose.yml`
+#### Example: `docker-compose.yml`
 
-Here while configuring the [Qanary QAnswer component](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-QBE-QAnswer):
+Here while configuring the https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-QBE-QAnswer[Qanary QAnswer component]:
 
 ```yaml
 version: "3.7"
@@ -78,7 +80,7 @@ You can see the effect in the output:
 
 ### A: For Components built with Maven, a Docker image is created automatically.
 
-**Note**: If your component does not use Maven (i.e., components built with Python), you can find more detailed information here: [How-do-I-get-Docker-images-for-Qanary-components?](https://github.com/WDAqua/Qanary/wiki/How-do-I-get-Docker-images-for-Qanary-components%3F).
+**Note**: If your component does not use Maven (i.e., components built with Python), you can find more detailed information here: https://github.com/WDAqua/Qanary/wiki/How-do-I-get-Docker-images-for-Qanary-components%3F[How-do-I-get-Docker-images-for-Qanary-components?].
 
 
 ## Q: How do I push a Docker image to Dockerhub?
@@ -95,11 +97,11 @@ where repository is your Dockerhub repository where the image should be publishe
 
 ### A: Look at the component's configuration (mostly `application.properties`) or the Web-based Qanary Pipeline admin interface.
 
-**Option 1:** While running, each component provides an identifier to the Qanary system where it is registered (note: make sure it actually has registered itself). It is defined (and can be changed) in the file `application.properties` (see also this [note about configuration](https://github.com/WDAqua/Qanary/wiki/Configuration-Parameters-of-a-Qanary-Pipeline#note)) of each component using the property `spring.application.name` (e.g., here for the [Qanary DBpedia Spotlight NER Component](https://github.com/WDAqua/Qanary/blob/master/qanary_component-NER-DBpedia-Spotlight/src/main/resources/config/application.properties#L2)).
+**Option 1:** While running, each component provides an identifier to the Qanary system where it is registered (note: make sure it actually has registered itself). It is defined (and can be changed) in the file `application.properties` (see also this https://github.com/WDAqua/Qanary/wiki/Configuration-Parameters-of-a-Qanary-Pipeline#note[note about configuration]) of each component using the property `spring.application.name` (e.g., here for the https://github.com/WDAqua/Qanary/blob/master/qanary_component-NER-DBpedia-Spotlight/src/main/resources/config/application.properties#L2[Qanary DBpedia Spotlight NER Component]).
 
-**Option 2:** While starting the Qanary Pipeline, a Web-based admin interface is provided at the pipeline's port. For example, while running your Qanary Pipeline on port 8080 at your localhost (see [exemplary configuration](https://github.com/WDAqua/Qanary/blob/master/qanary_pipeline-template/src/main/resources/application.properties#L9)), the admin interface will be available at http://localhost:8080/. The admin interface provides a Web page containing a table representing the registered (hence, available) components and their names. 
+**Option 2:** While starting the Qanary Pipeline, a Web-based admin interface is provided at the pipeline's port. For example, while running your Qanary Pipeline on port 8080 at your localhost (see https://github.com/WDAqua/Qanary/blob/master/qanary_pipeline-template/src/main/resources/application.properties#L9[exemplary configuration]), the admin interface will be available at http://localhost:8080/. The admin interface provides a Web page containing a table representing the registered (hence, available) components and their names. 
 
-**Note:** These component names are required to [define a Qanary Pipeline](https://github.com/WDAqua/Qanary/wiki/Configuration-Parameters-of-a-Qanary-Pipeline#default-question-answering-pipeline-configuration-qanarycomponents).
+**Note:** These component names are required to https://github.com/WDAqua/Qanary/wiki/Configuration-Parameters-of-a-Qanary-Pipeline#default-question-answering-pipeline-configuration-qanarycomponents[define a Qanary Pipeline].
 
 
 ## Q: Is there a simple UI to configure and run a Qanary system?
@@ -117,7 +119,7 @@ When using the tab `find computed query` the request returns `Unauthorized (#401
 
 ### A: Querying the Qanary triplestore requires custom headers.
 
-For more details, see the tutorial [[Setting-custom-headers-in-YASGUI-tabs]].
+For more details, see the tutorial https://github.com/WDAqua/Qanary/wiki/Setting-custom-headers-in-YASGUI-tabs[Setting-custom-headers-in-YASGUI-tabs].
 
 
 ## Q: An answer query was stored in the Qanary triplestore. Why can't I add it to a new Yasgui tab in the simple test frontend (locally available at http://localhost:8080/startquestionansweringwithtextquestion)?
@@ -129,3 +131,11 @@ Your Qanary process computed an answer query that was stored in the Qanary tripl
 To make sure this is not a problem with the frontend implementation, please test the functionality in a different Web browser. 
 
 If the problem only exists in Firefox, then the tutorial [[Accessing-non-HTTPS-connections-with-Firefox]] might provide a solution.
+
+## Q: I want to use another triplestore than the https://github.com/WDAqua/Qanary/tree/master/qanary_commons/src/main/java/eu/wdaqua/qanary/commons/triplestoreconnectors[current support triplestores]. What do I need to do?
+
+### A: To integrate support for another triplestore, implement the abstract class https://github.com/WDAqua/Qanary/blob/master/qanary_commons/src/main/java/eu/wdaqua/qanary/commons/triplestoreconnectors/QanaryTripleStoreConnector.java#L23[`QanaryTripleStoreConnector`] in `qanary.commons` package. 
+
+There, just a couple of methods need to be implemented to provide specific support for your triplestore. Important: Just one triplestore provide is allowed to be activated while starting a Qanary system. Using the Spring annotation `ConditionalOnProperty` has proven to be useful to ensure a direct connection between config parameters and one specific class (examples: https://github.com/WDAqua/Qanary/blob/2ebc9e751da52d803441c6d6a57953c364cd961e/qanary_commons/src/main/java/eu/wdaqua/qanary/commons/triplestoreconnectors/QanaryTripleStoreConnectorStardog.java#L56[here] and https://github.com/WDAqua/Qanary/blob/2ebc9e751da52d803441c6d6a57953c364cd961e/qanary_commons/src/main/java/eu/wdaqua/qanary/commons/triplestoreconnectors/QanaryTripleStoreConnectorVirtuoso.java#L41[here]).
+
+

@@ -138,4 +138,29 @@ If the problem only exists in Firefox, then the tutorial [[Accessing-non-HTTPS-c
 
 There, just a couple of methods need to be implemented to provide specific support for your triplestore. Important: Just one triplestore provide is allowed to be activated while starting a Qanary system. Using the Spring annotation `ConditionalOnProperty` has proven to be useful to ensure a direct connection between config parameters and one specific class (examples: https://github.com/WDAqua/Qanary/blob/2ebc9e751da52d803441c6d6a57953c364cd961e/qanary_commons/src/main/java/eu/wdaqua/qanary/commons/triplestoreconnectors/QanaryTripleStoreConnectorStardog.java#L56[here] and https://github.com/WDAqua/Qanary/blob/2ebc9e751da52d803441c6d6a57953c364cd961e/qanary_commons/src/main/java/eu/wdaqua/qanary/commons/triplestoreconnectors/QanaryTripleStoreConnectorVirtuoso.java#L41[here]).
 
+### Q: What do I need to do if I want to use https://virtuoso.openlinksw.com/[Openlink Virtuoso] as the Qanary triplestore?
 
+#### A: You need to provide specific configuration parameters.
+
+For details, see the https://github.com/WDAqua/Qanary/tree/master/qanary_commons/src/main/java/eu/wdaqua/qanary/commons/triplestoreconnectors#openlink-virtuoso[documentation of triplestore configuration].
+ 
+### Q: I integrated Openlink Virtuoso as the Qanary triplestore. Why do I receive the error `The function gethostbyname returned error 1 for host "www.w3.org".`.
+
+The problem is caused by the Internet access configuration of your Openlink Virtuoso instance. Therefore, the Virtuoso cannot access the public endpoints where the ontology definitions are available. E.g., the following SPARQL query cannot be executed:
+
+```sparql
+LOAD <http://www.w3.org/ns/oa.rdf> INTO GRAPH <urn:graph:...>
+```
+
+#### A: Add a proxy configuration.
+
+To solve the problem, add the following attributes to your `virtuoso.ini` to enable access to the proxy server address in your network:
+
+```ini
+[HTTPServer]
+HTTPProxyEnabled            = 1
+HTTPProxyServer             = $INSERT-YOUR-PROXY-SERVER-ADDRESS$
+HTTPProxyExceptions         = localhost,127.0.0.1
+```
+
+*Remark:* Thanks to https://github.com/gyej7354[gyej7354] for providing the solution.

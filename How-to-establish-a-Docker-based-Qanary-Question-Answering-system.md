@@ -1,6 +1,9 @@
 We try to make all Qanary components available at [Dockerhub](https://hub.docker.com/u/qanary). Using such components makes the integration very easy.
 
-Requirement: You already have *Docker* and [*Docker Compose* installed on your system](https://docs.docker.com/compose/install/).
+Requirement: 
+
+* You already have *Docker* and [*Docker Compose* installed on your system](https://docs.docker.com/compose/install/).
+* The Stardog triplestore was installed locally.
 
 ## A simple Question Answering system
 
@@ -21,7 +24,7 @@ services:
     restart: unless-stopped
     environment:
       - SERVER_PORT=8080
-      - STARDOG_URL=http://demos.swe.htwk-leipzig.de:40100/
+      - STARDOG_URL=http://127.0.0.1:5820/
       - STARDOG_USERNAME=admin
       - STARDOG_PASSWORD=admin
       - QANARY_PROCESS_ALLOW-ADDITIONAL-TRIPLES=false

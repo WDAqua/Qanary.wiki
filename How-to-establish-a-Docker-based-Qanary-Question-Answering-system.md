@@ -1,9 +1,9 @@
 We try to make all Qanary components available at [Dockerhub](https://hub.docker.com/u/qanary). Using such components makes the integration very easy.
 
-Requirement: 
+**Requirements:**
 
 * You already have *Docker* and [*Docker Compose* installed on your system](https://docs.docker.com/compose/install/).
-* The Stardog triplestore was installed locally.
+* The Stardog triplestore was installed locally using the default configuration (otherwise, you need to update the values below).
 
 ## A simple Question Answering system
 

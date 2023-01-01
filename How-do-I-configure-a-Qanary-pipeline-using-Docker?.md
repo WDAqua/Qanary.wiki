@@ -102,8 +102,11 @@ version: "3.5"
         - "STARDOG_URL=http://example.triplestore:5820/"
         - "STARDOG_USERNAME=admin"
         - "STARDOG_PASSWORD=admin"
+        - "QANARY_QUESTIONS_DIRECTORY=/qanary-questions"
       ports:
         - "8000:8080"
+      volumes:
+        - /data/qanary-questions:/qanary-questions
 ```
 
 Note: If the pipeline, components and the triplestore are all available on the same 
@@ -120,7 +123,10 @@ version: "3.5"
         - "STARDOG_URL=http://localhost:5820/"
         - "STARDOG_USERNAME=admin"
         - "STARDOG_PASSWORD=admin"
+        - "QANARY_QUESTIONS_DIRECTORY=/qanary-questions"
       network_mode: host
+      volumes:
+        - /data/qanary-questions:/qanary-questions
 ```
 
 ## Docker 

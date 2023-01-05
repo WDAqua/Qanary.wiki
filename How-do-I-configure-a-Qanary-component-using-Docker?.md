@@ -95,29 +95,32 @@ Note: The use of ngrok is not described in this guide. Please see the official d
 ## Docker-compose
 
 The configurations shown above using the standard `docker run` command can easily be applied in a `docker-compose.yml` file.
-To start the Qanary component `example-component` that is listening on port `5000` and is connecting to the pipeline endpoint at `http://example.pipeline:8000` the configuration would look like this:
+To start the Qanary component `example-component` (we assume here it was implemented using the [standard Java Spring Boot component template provided in the Qanary repository](https://github.com/WDAqua/Qanary/tree/master/qanary_component-archetype)) that is listening on port `5000` and is connecting to the pipeline endpoint at `http://example.pipeline:8000`. 
+Additionally, it might be useful to define a custom name (e.g., if you run multiple components with different configurations).
+The configuration would look like this:
 
 ```yaml
 version: "3.5"
-  services:
-
+services:
     example-component:
       image: example-component:latest
       environment:
         - "SPRING_BOOT_ADMIN_CLIENT_URL=http://example.pipeline:8000"
         - "SERVER_PORT=5000"
         - "SPRING_BOOT_ADMIN_CLIENT_INSTANCE_SERVICE-BASE-URL=http://example.component:5000"
+        - "SPRING_APPLICATION_NAME=My-Qanary-component"
       ports:
         - "5000:5000"
 ```
 
-Note: If pipeline and components are started on the same `host` network, you might define a component
-similar to this example:
+**Notes:** 
+
+* The structure of the docker-compose.yml is very similar while using Qanary components implemented in different programming languages / frameworks (e.g., [see this Python component](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-EAT-Python-Answer-Type-classifier)).
+* If pipeline and components are started on the same `host` network, you might define a component similar to this example:
 
 ```yaml
 version: "3.5"
-  services:
-
+services:
     example-component:
       image: example-component:latest
       environment:

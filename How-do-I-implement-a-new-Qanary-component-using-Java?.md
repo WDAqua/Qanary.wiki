@@ -67,12 +67,16 @@ mvn archetype:generate \
        -DarchetypeArtifactId=qa.qanarycomponent-archetype \
        -DarchetypeVersion=1.1.1 \
        -DgroupId=eu.wdaqua.qanary.component \
-       -DartifactId=qanary_component-mycomponent \
+       -DartifactId=qanary-component-TYPE-xyz \
        -Dversion=0.1.0 \
-       -Dpackage=eu.wdaqua.qanary.mypackage \
+       -Dpackage=eu.wdaqua.qanary.component.mypackage \
        -Dclassname=MyComponent \
        -DinteractiveMode=false
 ```
+
+Here, the typical name of an `artifactId` was used: `qanary-component-TYPE-xyz`. 
+Where after the prefix `qanary-component` the type (purpose) of the component is mentioned, e.g., `NED` (Named Entity Disambiguator), `QB` (Query Builder), `QE` (Query Executor), etc. 
+The last part (here: `xyz`) is the specific name of the component.
 
 ###### Notes
 
@@ -83,30 +87,41 @@ The example will create the following structure:
 
 ```
 .
-|-- Dockerfile
-|-- pom.xml
-`-- src
-    |-- main
-    |   |-- java
-    |   |   `-- eu
-    |   |       `-- wdaqua
-    |   |           `-- qanary
-    |   |               `-- mypackage
-    |   |                   |-- Application.java
-    |   |                   `-- MyComponent.java
-    |   `-- resources
-    |       |-- banner.custom-template.txt
-    |       |-- config
-    |       |   `-- application.properties
-    |       `-- templates
-    |           `-- description.custom-template.html
-    `-- test
-        `-- java
-            `-- eu
-                `-- wdaqua
-                    `-- qanary
-                        `-- mypackage
-                            `-- QanaryServiceControllerTest.java
+├── Dockerfile
+├── pom.xml
+├── README.md
+└── src
+    ├── main
+    │   ├── java
+    │   │   └── eu
+    │   │       └── wdaqua
+    │   │           └── qanary
+    │   │               └── component
+    │   │                   └── mypackage
+    │   │                       ├── Application.java
+    │   │                       └── MyComponent.java
+    │   └── resources
+    │       ├── banner.custom-template.txt
+    │       ├── component-description.custom-template.ttl
+    │       ├── config
+    │       │   └── application.properties
+    │       ├── queries
+    │       │   ├── fetchRequiredAnnotations.rq
+    │       │   ├── README.md
+    │       │   └── storeComputedAnnotations.rq
+    │       ├── README.md
+    │       └── templates
+    │           └── description.custom-template.html
+    └── test
+        └── java
+            └── eu
+                └── wdaqua
+                    └── qanary
+                        └── component
+                            └── mypackage
+                                └── QanaryServiceControllerTest.java
+
+19 directories, 14 files
 ```
 
 This code out of the box will give you a Qanary component (i.e., Web service) with a RESTful interface aligned to the Qanary methodology. While being executed, it automatically registers itself at the [Qanary pipeline component](https://github.com/WDAqua/Qanary/tree/master/qanary_pipeline-template), so that your Question Answering system access it automatically. 
@@ -128,8 +143,9 @@ The general configuration file for any component is `application.properties`. Im
  * `spring.boot.admin.url`, defines where the web-service tries to register itself to a Qanary pipeline component, 
    * e.g., while having started a Qanary pipeline locally from the provided implementation, you can define `spring.boot.admin.url=http://localhost:8080`
 
-You have to change the variables accordingly. You can look at any other component that was already implemented -- however, a good example would be this [very simple exemplary component](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-QB-SimpleRealNameOfSuperHero). A good choice is to take a component that has the same or similar functionality as you plan for your component. 
-
+You have to change the variables accordingly. 
+You can look at any other component that was already implemented -- however, a good example would be this [very simple exemplary component](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-QB-SimpleRealNameOfSuperHero). 
+A good choice is to take a component that has the same or similar functionality as you plan for your component. 
 
 #### Implementation Methodology
 

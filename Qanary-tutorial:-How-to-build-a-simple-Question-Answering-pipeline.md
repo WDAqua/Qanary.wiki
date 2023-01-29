@@ -5,7 +5,7 @@ The following steps are aiming at creating a triplestore based on existing compo
 
 # Requirements
 
- * Java 9
+ * Java 9+
  * Maven 3+
  * Git client
 

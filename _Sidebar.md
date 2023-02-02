@@ -13,6 +13,7 @@
 - [How to start a standard Java Qanary component?](https://github.com/WDAqua/Qanary/wiki//How-to-start-a-standard-java-Qanary-component)
 - [How do I define my own Question Answering system?](https://github.com/WDAqua/Qanary/wiki/How-to-define-your-own-Question-Answering-system%3F)
 - [How do I configure the Qanary system implementation?](https://github.com/WDAqua/Qanary/wiki/Configuration-Parameters-of-a-Qanary-Pipeline)
+- [Inject additional information to a Qanary process](https://github.com/WDAqua/Qanary/wiki/Inject-additional-information-to-a-Qanary-process)
 - [FAQ for Developers](https://github.com/WDAqua/Qanary/wiki/Frequently-Asked-Questions)
 - [Contribution guidelines](https://github.com/WDAqua/Qanary/wiki/Contribution-guidelines)
 - [Resources presented at ICWE](https://github.com/WDAqua/Qanary/wiki/Resources-presented-at-the-International-Conference-on-Web-Engineering-2017-(ICWE-2017))

@@ -1,0 +1,57 @@
+:toc:
+:toclevels: 5
+:toc-placement!:
+:source-highlighter: highlight.js
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+
+https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS[CORS] is a security feature of web browser, preventing JavaScript to access external services.
+Here, we address the task to allow access to the Qanary system via its RESTful endpoints from an external browser-based application.
+
+::toc[]
+
+## Enable the access for all endpoints
+
+The Qanary systems provides a mechanism to configure the CORS restrictions. 
+
+### Remove all CORS restrictions
+
+Adding the following configuration to the `application.properties` or better `application.local.properties` will **deactivates the CORS restrictions for _all_ Qanary endpoints**. 
+
+```
+cors.global.disableAllRestrictions=true
+```
+
+The same effect can be achieved using a `-D` parameter while starting your Qanary system:
+
+```
+java -jar -Dcors.global.disableAllRestrictions=true ...
+```
+
+Also, starting a Docker container can be parameterized with the corresponding parameter:
+
+```
+docker run -e CORS_GLOBAL_DISABLEALLRESTRICTIONS=true ...
+```
+
+## Specific definition of CORS rules parameters
+
+The following environment variables can influence the behavior:
+
+```
+cors.global.addAllowedOrigin=
+cors.global.addAllowedHeader=
+cors.global.addAllowedMethod=
+cors.global.addAllowedOriginPattern=
+cors.global.endpointPattern=
+```
+
+**Note:** see https://github.com/WDAqua/Qanary/blob/master/qanary_pipeline-template/src/main/java/eu/wdaqua/qanary/web/CorsConfigurationOnCondition.java[CorsConfigurationOnCondition] for implementation details.
+
+WARNING: If `cors.global.disableAllRestrictions=true` is defined, then the specific CORS rules are ignored.

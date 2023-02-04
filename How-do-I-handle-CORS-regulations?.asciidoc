@@ -14,8 +14,6 @@ endif::[]
 https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS[CORS] is a security feature of web browser, preventing JavaScript to access external services.
 Here, we address the task to allow access to the Qanary system via its RESTful endpoints from an external browser-based application.
 
-::toc[]
-
 ## Enable the access for all endpoints
 
 The Qanary systems provides a mechanism to configure the CORS restrictions. 

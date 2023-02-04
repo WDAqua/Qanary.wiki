@@ -17,7 +17,6 @@
 - [How do I define my own Question Answering system?](https://github.com/WDAqua/Qanary/wiki/How-to-define-your-own-Question-Answering-system%3F)
 - [How do I configure the Qanary system implementation?](https://github.com/WDAqua/Qanary/wiki/Configuration-Parameters-of-a-Qanary-Pipeline)
   - [Inject additional information to a Qanary process](https://github.com/WDAqua/Qanary/wiki/Inject-additional-information-to-a-Qanary-process)
-  - 
 - [Annotations available in Qanary](https://github.com/WDAqua/Qanary/wiki/Annotations-available-in-Qanary)
 - [How do I create a new Qanary component?](https://github.com/WDAqua/Qanary/wiki/How-do-I-create-a-new-Qanary-component%3F)
 - [How do I configure Qanary Services using Docker containers?](https://github.com/WDAqua/Qanary/wiki/How-do-I-configure-Qanary-services-using-Docker-containers%3F)

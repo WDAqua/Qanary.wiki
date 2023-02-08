@@ -17,7 +17,7 @@ toc::[]
 ---
 
 In this tutorial, we will show how to control the behavior of your Qanary system by injecting additional triples into the Qanary triplestore for a specific process. 
-This is done by using the API provided by the Qanary system.
+This is done by using the API provided by the Qanary system v3.7.0+.
 Typical use cases are the following:
 
 * you want to implement a chatbot where information from previous interactions with the user should be provided to the process handling the next question

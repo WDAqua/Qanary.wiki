@@ -1,0 +1,85 @@
+:toc:
+:toclevels: 5
+:toc-placement!:
+:source-highlighter: highlight.js
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+toc::[]
+
+---
+
+As the Qanary core components are implemented in Java using the Spring Boot framework and provided with a Docker configuration, the standard options for these technologies for changing runtime parameters are also applicable here.
+
+## Setting environment variables for your Java process
+
+While running your Qanary application directly via Java, provides you some standard Java mechanisms to easily set specific values for environment variables.
+
+### Change values in `application.properties`
+
+You can change the existing values or add new environment variables in the file https://github.com/WDAqua/Qanary/blob/master/qanary_pipeline-template/src/main/resources/application.properties[`application.properties`]. 
+After re-compiling your application, the new values are available.
+In the Qanary pipeline, the file is available in the folder https://github.com/WDAqua/Qanary/blob/master/qanary_pipeline-template/src/main/resources/[`src/main/resources/`].
+In Qanary components, typically the equivalent files are stored in the folder `src/main/resources/config`.
+
+More Information about the behavior of `application.properties` in Spring Boot is available https://www.baeldung.com/properties-with-spring#2-environment-specific-properties-file[here].
+
+### Add new variables in the `application.local.properties`
+
+In our Qanary pipeline implementation, an additional file https://github.com/WDAqua/Qanary/blob/762e84c0756466d859cbabdb564cdbe31bc0bc7c/qanary_pipeline-template/src/main/resources/application.properties#L91[`applications.local.properties`] is defined where you can define new values. 
+The usage is the same as in the `application.properties`. 
+However, the values in `applications.local.properties` are _always overwriting_ possible existing values of the file `application.properties`.
+
+### Define environment variables in your console
+
+As in any Java application, you can set environment variables on the shell, which will overwriting existing values.
+Let's assume you want to set the log level of `logging.level.org.springframework.web` to `ERROR`. 
+In this case, you need to set the environment variables using the uppcase-and-underscore format. 
+For `logging.level.org.springframework.web` on a Linux OS it would be:
+
+```bash
+export LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB=ERROR
+```
+
+Thereafter, start your application as usual.
+
+Additional information can be found https://docs.spring.io/spring-boot/docs/current/reference/html/features.html#features.external-config.application-json[here].
+
+### Pass variables directly to your application
+
+You can also pass variables directly to your application during the start of the Java JAR file.
+Let's assume you want to set the log level of `logging.level.org.springframework.web` to `ERROR`. 
+In this case, use the `-D` parameter. 
+For example:
+
+```bash
+java -Dlogging.level.org.springframework.web=ERROR ...
+```
+
+More information is available https://howtodoinjava.com/java/basics/java-system-properties/#set-property[here].
+
+## Setting environment variables for your Docker process 
+
+Running your Qanary system inside of Docker containers is very useful.
+Passing environment variables is very similar to your Docker containers can be done using the following methods.
+
+### Using the parameter `-e` (or an `env` file)
+
+The following command would start a Docker container while passing a value to the Docker-internal system (same example as before).
+
+```
+docker run --env LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB=ERROR ...
+```
+
+More details are available https://www.baeldung.com/ops/docker-container-environment-variables#env-param[here].
+
+You can also use an `env` file to collect all relevant value at once (cf. https://www.baeldung.com/ops/docker-container-environment-variables#envfile-param[here]).
+
+### Setting the values in `docker-compose.yml`
+
+See the https://www.baeldung.com/ops/docker-compose#managing-environment-variables[documentation].

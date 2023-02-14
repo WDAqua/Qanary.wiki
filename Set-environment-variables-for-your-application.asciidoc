@@ -14,7 +14,7 @@ toc::[]
 
 ---
 
-As the Qanary core components are implemented in Java using the Spring Boot framework and provided with a Docker configuration, the standard options for these technologies for changing runtime parameters are also applicable here.
+As the Qanary core components are implemented in Java using the Spring Boot framework and provided with a Docker configuration, the standard options for these technologies for changing runtime parameters (environment parameters, custom system settings) are also applicable here.
 
 ## Setting environment variables for your Java process
 

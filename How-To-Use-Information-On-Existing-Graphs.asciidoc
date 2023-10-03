@@ -39,7 +39,7 @@ In the following, each method is explained in more detail.
 
 toc::[]
 
-# Re-use an Existing Graph
+== Re-use an Existing Graph
 
 With this straightforward approach, new information is added to the
 existing graph. This makes all data easily available in only one named

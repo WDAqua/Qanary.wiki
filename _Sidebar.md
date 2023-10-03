@@ -19,7 +19,7 @@
   - [Inject additional information to a Qanary process](https://github.com/WDAqua/Qanary/wiki/Inject-additional-information-to-a-Qanary-process)
   - [Set environment/system variables for your application](https://github.com/WDAqua/Qanary/wiki/Set-environment-variables-for-your-application)
 - [Annotations available in Qanary](https://github.com/WDAqua/Qanary/wiki/Annotations-available-in-Qanary)
-- [How to use Information On Existing Graphs](https://github.com/WDAqua/Qanary/wiki/How-To-Use-Information-On-Existing-Graphs)
+- [How to use Information From Existing Graphs](https://github.com/WDAqua/Qanary/wiki/How-To-Use-Information-From-Existing-Graphs)
 - [How do I create a new Qanary component?](https://github.com/WDAqua/Qanary/wiki/How-do-I-create-a-new-Qanary-component%3F)
 - [How do I configure Qanary Services using Docker containers?](https://github.com/WDAqua/Qanary/wiki/How-do-I-configure-Qanary-services-using-Docker-containers%3F)
      - [How do I configure a Qanary pipeline using Docker?](https://github.com/WDAqua/Qanary/wiki/How-do-I-configure-a-Qanary-pipeline-using-Docker%3F)

@@ -13,13 +13,17 @@ If you plan to implement a new Java component using the Qanary methodology, then
 
 ### Step 1
 
-Go to the project folder `Qanary` and run:
+The easiest start is to use the prepared Maven archetype on your development machine. 
+For this, first, you need to establish the foundations by building the required packages on your local machine by following the following steps (requirements: [Java/JDK 17+](https://www.oracle.com/java/technologies/downloads/) and [Apache Maven 3+](https://maven.apache.org/) installed):
 
-```
+```shell
+git clone https://github.com/WDAqua/Qanary.git
+cd Qanary
 mvn install
 ``` 
 
-This will install the Qanary core components, including the Maven archetype `qa.qanarycomponent-archetype` for creating new qanary wrappers, in your local Maven repository. You will get an output similar to this:
+This will install the Qanary core components in your local Maven repository, including the Maven archetype `qa.qanarycomponent-archetype` for creating new Qanary components. 
+You will get an output similar to this:
 
 ```
 [INFO] ------------------------------------------------------------------------
@@ -36,8 +40,9 @@ This will install the Qanary core components, including the Maven archetype `qa.
 [INFO] ------------------------------------------------------------------------
 ```
 
-It is **important** to recognize the version of `qanary-component-archetype`. Here it is `1.1.1`. 
-We need this version later.
+It is **important** to recognize the version of `qanary-component-archetype`. 
+Here it is `1.1.1`. 
+If you have several Qanary Maven Archetype versions installed on your machine, then you will need this version later.
 
 ### Step 2
 
@@ -55,7 +60,8 @@ mvn archetype:generate \
        -DinteractiveMode=false
 ```
 
-Instead of `current-archetype-version` insert the current version of the archetype (as mentioned earlier).
+Instead of `current-archetype-version` insert the current version of the archetype if you have several versions installed on your machine (as mentioned earlier). 
+Otherwise, you can delete this line.
 
 #### Example
 
@@ -80,8 +86,8 @@ The last part (here: `xyz`) is the specific name of the component.
 
 ###### Notes
 
- * The value of `artifactId` needs to be written in lower case. See [Maven Naming Conventions](https://maven.apache.org/guides/mini/guide-naming-conventions.html) for details.
- * While receiving the message `(...) org.apache.maven.archetype.exception.InvalidPackaging: Unable to add module to the current project as it is not of packaging type 'pom'` you might not have switched to the project folder.
+ * The value of `artifactId` will directly be used as folder name, too. However, as Maven Artifact IDs need to be written in lower case (see [Maven Naming Conventions](https://maven.apache.org/guides/mini/guide-naming-conventions.html) for details), it is automatically transformed to lowercase.
+ * While receiving the message `(...) org.apache.maven.archetype.exception.InvalidPackaging: Unable to add module to the current project as it is not of packaging type 'pom'` you might not have switched to a specific project folder.
 
 The example will create the following structure:
 
@@ -124,7 +130,7 @@ The example will create the following structure:
 19 directories, 14 files
 ```
 
-This code out of the box will give you a Qanary component (i.e., Web service) with a RESTful interface aligned to the Qanary methodology. While being executed, it automatically registers itself at the [Qanary pipeline component](https://github.com/WDAqua/Qanary/tree/master/qanary_pipeline-template), so that your Question Answering system access it automatically. 
+This code out of the box will give you a Qanary component (i.e., a Web service) with a RESTful interface aligned to the Qanary methodology. While being executed, it automatically registers itself at the configured [Qanary pipeline component](https://github.com/WDAqua/Qanary/tree/master/qanary_pipeline-template), so that your Question Answering system access it automatically. 
 
 Follow the instructions inside the code and configuration files. 
 
@@ -138,14 +144,14 @@ Build the Qanary component using `mvn clean install` inside the created folder.
 
 The general configuration file for any component is `application.properties`. Important variables are the following:
 
- * `server.port`, defining at what port the web-service starts
- * `spring.application.name`, defining the recognizable name of your component that will be seen in the Qanary pipeline component
- * `spring.boot.admin.url`, defines where the web-service tries to register itself to a Qanary pipeline component, 
-   * e.g., while having started a Qanary pipeline locally from the provided implementation, you can define `spring.boot.admin.url=http://localhost:8080`
+ * `server.port`, defining at what port the web service starts
+ * `spring.application.name`, defining the recognizable name of your Qanary component that will be seen/used in the Qanary pipeline
+ * `spring.boot.admin.url`, defines where the web service tries to register itself to a Qanary pipeline, 
+   * e.g., while having started a Qanary pipeline locally from the provided implementation, you might define `spring.boot.admin.url=http://localhost:8080`
 
 You have to change the variables accordingly. 
 You can look at any other component that was already implemented -- however, a good example would be this [very simple exemplary component](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-QB-SimpleRealNameOfSuperHero). 
-A good choice is to take a component that has the same or similar functionality as you plan for your component. 
+A good choice is to take a component that has the same or similar functionality as you plan for your own Qanary component. 
 
 #### Implementation Methodology
 

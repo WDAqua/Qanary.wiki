@@ -28,20 +28,24 @@ You will get an output similar to this:
 ```
 [INFO] ------------------------------------------------------------------------
 [INFO] Reactor Summary:
-[INFO] 
-[INFO] qanary-component-archetype 1.1.1 ................... SUCCESS [ 0.515 s]
-[INFO] qa.commons 3.6.0 ................................... SUCCESS [ 3.082 s]
-[INFO] qa.pipeline 3.5.2 .................................. SUCCESS [ 6.631 s]
-[INFO] qa.component 3.6.0 ................................. SUCCESS [ 0.196 s]
-[INFO] qald.evaluator 1.0.1 ............................... SUCCESS [ 0.742 s]
-[INFO] mvn.reactor 0.1.1-SNAPSHOT ......................... SUCCESS [ 0.050 s]
+[INFO]
+[INFO] qanary-component-archetype 1.5.0 ................... SUCCESS [  9.926 s]
+[INFO] qa.commons 3.11.3 .................................. SUCCESS [02:29 min]
+[INFO] qald.evaluator 1.0.6 ............................... SUCCESS [ 11.799 s]
+[INFO] qa.pipeline 3.8.4 .................................. SUCCESS [ 27.511 s]
+[INFO] qa.component 3.9.3 ................................. SUCCESS [  4.542 s]
+[INFO] qanary-component-parent 0.1.2 ...................... SUCCESS [  0.001 s]
+[INFO] mvn.reactor 0.1.1-SNAPSHOT ......................... SUCCESS [  0.602 s]
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  03:24 min
+[INFO] Finished at: 2024-02-28T15:25:20+01:00
 [INFO] ------------------------------------------------------------------------
 ```
 
 It is **important** to recognize the version of `qanary-component-archetype`. 
-Here it is `1.1.1`. 
+Here it is `1.5.0`. 
 If you have several Qanary Maven Archetype versions installed on your machine, then you will need this version later.
 
 ### Step 2
@@ -71,7 +75,7 @@ The following command will generate a project in the folder `qanary_component-my
 mvn archetype:generate \
        -DarchetypeGroupId=eu.wdaqua.qanary.component \
        -DarchetypeArtifactId=qa.qanarycomponent-archetype \
-       -DarchetypeVersion=1.1.1 \
+       -DarchetypeVersion=1.5.0 \
        -DgroupId=eu.wdaqua.qanary.component \
        -DartifactId=qanary-component-TYPE-xyz \
        -Dversion=0.1.0 \
@@ -150,7 +154,7 @@ The general configuration file for any component is `application.properties`. Im
    * e.g., while having started a Qanary pipeline locally from the provided implementation, you might define `spring.boot.admin.url=http://localhost:8080`
 
 You have to change the variables accordingly. 
-You can look at any other component that was already implemented -- however, a good example would be this [very simple exemplary component](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-QB-SimpleRealNameOfSuperHero). 
+You can look at any other component that was already implemented -- however, a good example would be this [very simple exemplary component](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary-component-QB-SimpleRealNameOfSuperHero). 
 A good choice is to take a component that has the same or similar functionality as you plan for your own Qanary component. 
 
 #### Implementation Methodology

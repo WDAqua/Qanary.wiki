@@ -23,7 +23,9 @@ example-component:latest
 ## Start component from builded jar file
 If you want to change properties for your component, you can do this directly in the `application.properties` file. However, it is better to create a `local.application.properties` file next to the `application.properties` file and overwrite all the necessary properties.
 
-The most java Qanary component using maven, so for the build process you can simple use the maven install command in the root folder of the component:
+The most java Qanary component using maven, so for the build process you can simple use the maven install command in the root folder of the component:[^1]
+
+[^1]:https://github.com/WDAqua/Qanary/wiki/Parameters-for-build-Qanary-artifact(s)
 
 ```
 mvn clean install

@@ -7,9 +7,11 @@ git clone https://github.com/WDAqua/Qanary
 ```
 * In project sub-folder ``qanary-component-archetype`` build and install the Maven archetype qa.qanarycomponent-archetype for creating new Qanary components in our local Maven repository:
 ```
-mvn install
+mvn install -Dgpg.skip
 ```
-Note: To skip the Docker image creation you can use ``mvn -DskipDockerBuild install``
+Note: To skip the Docker image creation you can use ``mvn -DskipDockerBuild install``[^1]
+
+[^1]: https://github.com/WDAqua/Qanary/wiki/Parameters-for-build-Qanary-artifact(s)
 * To create a new Qanary component, execute the following command in the project root folder: 
 ```
 mvn archetype:generate \
@@ -95,5 +97,4 @@ publi class RealNameRelationIdentifier extends QanaryComponent {
 * Iteratively extend the workflow to a complete QA system by adding a SPARQL query generator and SPARQL query executor. Due to the characteristics of the approach not only the mentioned question can be answered, but at least 700 other (based on the DBpedia KB).
 
 * This concludes the integration of a newly developed component into Qanary following easy hassle-free integration steps.
-
 

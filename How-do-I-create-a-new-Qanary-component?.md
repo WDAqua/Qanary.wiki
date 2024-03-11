@@ -13,10 +13,12 @@ git clone https://github.com/WDAqua/Qanary
 In the project root folder (i.e., after checking out the GitHub project it would be the folder `Qanary`) build and install the core components of the Qanary framework.
 
 ```
-mvn install
+mvn install -Dgpg.skip
 ```
 
-_Note:_ To skip the Docker image creation you can use `mvn -Ddockerfile.skip install`.
+_Note:_ To skip the Docker image creation you can use `mvn -Ddockerfile.skip -Dgpg.skip install`.[^1]
+
+[^1]:https://github.com/WDAqua/Qanary/wiki/Parameters-for-build-Qanary-artifact(s)
 
 - To simplify the process of implementing new components the project includes a Maven archetype `qa.qanarycomponent-archetype` in sub-folder `qanary_component-archetype` for creating a new Qanary component in your local computer.
 

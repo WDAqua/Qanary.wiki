@@ -14,13 +14,15 @@ If you plan to implement a new Java component using the Qanary methodology, then
 ### Step 1
 
 The easiest start is to use the prepared Maven archetype on your development machine. 
-For this, first, you need to establish the foundations by building the required packages on your local machine by following the following steps (requirements: [Java/JDK 17+](https://www.oracle.com/java/technologies/downloads/) and [Apache Maven 3+](https://maven.apache.org/) installed):
+For this, first, you need to establish the foundations by building the required packages on your local machine by following the following steps (requirements: [Java/JDK 17+](https://www.oracle.com/java/technologies/downloads/) and [Apache Maven 3+](https://maven.apache.org/) installed):[^1]
 
 ```shell
 git clone https://github.com/WDAqua/Qanary.git
 cd Qanary
-mvn install
-``` 
+mvn install -Ddockerfile.skip -Dgpg.skip
+```
+
+[^1]:https://github.com/WDAqua/Qanary/wiki/Parameters-for-build-Qanary-artifact(s)
 
 This will install the Qanary core components in your local Maven repository, including the Maven archetype `qa.qanarycomponent-archetype` for creating new Qanary components. 
 You will get an output similar to this:

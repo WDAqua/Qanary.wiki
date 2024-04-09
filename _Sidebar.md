@@ -7,6 +7,7 @@
 - [How to build a trivial QA system (tutorial)?](https://github.com/WDAqua/Qanary/wiki/Qanary-tutorial:-How-to-build-a-simple-Question-Answering-pipeline)
 - [How do I get set up?](https://github.com/WDAqua/Qanary/wiki/How-do-I-get-set-up%3F)
   - [QA pipeline](https://github.com/WDAqua/Qanary/wiki/QA-pipeline)
+    - [Parameters for build Qanary artifacts](https://github.com/WDAqua/Qanary/wiki/Parameters-for-build-Qanary-artifact(s))
 - [How to establish a Docker-based Qanary Question Answering system](https://github.com/WDAqua/Qanary/wiki/How-to-establish-a-Docker-based-Qanary-Question-Answering-system)
 - [How to test a QA system as a developer?](https://github.com/WDAqua/Qanary/wiki/Web-UI-for-testing-your-Qanary-system-with-a-text-question)
 - How to implement a new Qanary component

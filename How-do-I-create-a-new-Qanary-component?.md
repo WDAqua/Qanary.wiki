@@ -153,7 +153,9 @@ WHERE {
 
 _Note:_ Use the question analysis outgraph and question URI from the result table.
 
+## Meta information
 
+When creating a new component, you have several meta information that can be set or edited. This information is mainly inside the component's **pom.xml** file (e.g. `<developer></developer>`) or the **application.properties** file (e.g. `spring.application.description`). In the first case, some properties such as the developer, license, URL, description, and name are inherited by the parent artifact. As these probably aren't correct for your component, it's recommended to specify them. You can look up the pre-defined values [here](https://github.com/WDAqua/Qanary/blob/master/qanary_component-parent/pom.xml).
 
 ## Conclusion
 

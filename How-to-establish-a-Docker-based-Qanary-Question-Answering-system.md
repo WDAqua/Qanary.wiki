@@ -3,11 +3,11 @@ We try to make all Qanary components available at [Dockerhub](https://hub.docker
 **Requirements:**
 
 * You already have *Docker* and [*Docker Compose* installed on your system](https://docs.docker.com/compose/install/).
-* The Stardog triplestore was installed locally using the default configuration (otherwise, you need to update the values below).
+* The Stardog triplestore was installed locally using the default configuration (otherwise, you must update the values below).
 
 ## A simple Question Answering system
 
-For the sake of this simple example, we define a system consisting of two components following the *tiny tutorial* configuration. The used components are:
+For the sake of this simple example, we define a system consisting of two components following the *tiny tutorial* configuration. The components used are:
 
 * [NED-DBpedia-Spotlight](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-NED-DBpedia-Spotlight) (a ***N**amed **E**ntity **D**isambiguation* component): The component uses the [DBpedia Spotlight API](https://www.dbpedia-spotlight.org/) to search and annotate the given question with DBpedia entities.
 * [QB-SimpleRealNameOfSuperHero](https://github.com/WDAqua/Qanary-question-answering-components/tree/master/qanary_component-QB-SimpleRealNameOfSuperHero) (a ***Q**uery **B**uilder* component): If a Named Entity from DBpedia was recognized in the given question and the question starts with `What is the real name of `, then a SPARQL query is computed by this component that can be used to fetch the real name of a superhero from the [DBpedia knowledge graph](https://dbpedia.org/).
@@ -58,7 +58,7 @@ Here, we assume that the system runs locally (`localhost`) and uses a demo insta
 
 ## Start and Test your Qanary System
 
-### start the Qanary system
+### Start the Qanary system
 
 Use the following command to start your Qanary system:
 
@@ -72,7 +72,7 @@ The Docker components will be fetched from Dockerhub automatically and started t
 
 Open the following URL in your Web browser: [http://localhost:8080/](http://localhost:8080/). You should see the two components (`ned-dbpedia-spotlight` and `qb-simplerealnameofsuperhero`) as *online*.
 
-### run a test question on your simple Qanary system
+### Run a test question on your simple Qanary system
 
 Open the following URL in your Web browser: [http://localhost:8080/startquestionansweringwithtextquestion](http://localhost:8080/startquestionansweringwithtextquestion). There a simple Web UI should be shown, where you can input a question and select the order (drag'n drop) of the available Qanary components.
 
@@ -97,7 +97,7 @@ For now, we only use the first and the third property to evaluate the results (s
 
 For this purpose, go to the section "SPARQL query editor" which is an integrated [Yasgui](https://yasgui.org/) interface for querying a triplestore.
 
-Following the given configuration, the input field needs to be filled with `http://localhost:8080/sparql` (which earlier listed as `Qanary triplestore endpoint`). In the textarea, you can insert a SPARQL query. To get only the computed DBpedia SPARQL query, you might use the following query to the Qanary triplestore:
+Following the given configuration, the input field needs to be filled with `http://localhost:8080/sparql` (which was earlier listed as `Qanary triplestore endpoint`). In the textarea, you can insert a SPARQL query. To get only the computed DBpedia SPARQL query, you might use the following query to the Qanary triplestore:
 
 ![Endpoint input field and outgraph URI after FROM in SPARQL query](https://github.com/WDAqua/Qanary/blob/master/doc/highlighted-query-editor.png)
 
